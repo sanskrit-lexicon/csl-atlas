@@ -20,6 +20,9 @@ const VALIDATORS = [
   "validate-period-signatures.mjs",
   "validate-four-axis-independence.mjs",
   "validate-l0-gqd.mjs",
+  // ADR-0001 (MG 21-11-2026): census badges stay tiered — every Patel witness
+  // classified (authority tier + origin), Grundlagen in Tier A, flat badge banned.
+  "validate-dict-authority-tiers.mjs",
   "validate-learner-index.mjs",
   "validate-review-reports.mjs",
   // H7101: the candidate-lane provenance contract (machine-candidate only,
