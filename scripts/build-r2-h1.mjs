@@ -22,6 +22,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { iterateDict, dictExists } from "./lib/dict-parser.mjs";
 import { R2_DICTS, splitRecord } from "./build-r2-source-anchors.mjs";
+import { licenseFields } from "./lib/dataset-meta.mjs";
 
 const OUT_DIR = path.resolve(process.cwd(), "data", "lexico");
 const ARCHIVE_H1 = path.join(OUT_DIR, "r2_archive_h1.json");
@@ -136,6 +137,7 @@ function main() {
   const r = pearson(rows.map(x => x.year), rows.map(x => x.senseUnitsPerEntry));
 
   const payload = {
+    ...licenseFields(),
     schemaVersion: "0.1.0",
     status: "source-backed-r2-h1",
     claim: "H1R sense-granularity rebuilt from current csl-orig: pure temporal inflation is not supported; family captures the variance.",

@@ -17,6 +17,7 @@ import { pathToFileURL } from "node:url";
 import { iterateDict, dictExists } from "./lib/dict-parser.mjs";
 import { R2_DICTS } from "./build-r2-source-anchors.mjs";
 import { senseUnits } from "./build-r2-h1.mjs";
+import { licenseFields } from "./lib/dataset-meta.mjs";
 
 const OUT_DIR = path.resolve(process.cwd(), "data", "lexico");
 const ARCHIVE_H1 = path.join(OUT_DIR, "r2_archive_h1.json");
@@ -340,6 +341,7 @@ async function main() {
   // Granular per-(lemma,dict) observations, written as a sidecar for reproducibility.
   const LEMMA_FILE = path.join(OUT_DIR, "r2_h1_panel_lemma.json");
   fs.writeFileSync(LEMMA_FILE, JSON.stringify({
+    ...licenseFields(),
     schemaVersion: "0.1.0",
     generatedBy: "npm run build-r2-h1-panel",
     note: "Per-(lemma,dict) sense-unit observations underlying r2_h1_panel.json and its h1Controlled block.",
@@ -349,6 +351,7 @@ async function main() {
   }, null, 2));
 
   const output = {
+    ...licenseFields(),
     schemaVersion: "0.1.0",
     generatedBy: "npm run build-r2-h1-panel",
     claim: "Fixed-lemma panel removes headword-splitting confound; year-trend stays flat (H1 not supported).",

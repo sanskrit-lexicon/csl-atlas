@@ -12,7 +12,7 @@
     "Archive parity is a regression signal, not an optimization target."
   ],
   "stats": {
-    "pearsonYearVsUnits": 0.035,
+    "pearsonYearVsUnits": 0.063,
     "archivedPearson": 0.06,
     "dictRows": 11,
     "familyRows": 7
@@ -49,8 +49,8 @@
       "dict": "ben",
       "year": 1866,
       "family": "Benfey",
-      "senseUnitsPerEntry": 2.42,
-      "entries": 17310,
+      "senseUnitsPerEntry": 1.979,
+      "entries": 25062,
       "archivedSenseUnitsPerEntry": 2.529,
       "archivedEntries": 17310
     },
@@ -113,17 +113,12 @@
       "year": 1957,
       "family": "Apte",
       "senseUnitsPerEntry": 1.724,
-      "entries": 90843,
+      "entries": 90856,
       "archivedSenseUnitsPerEntry": 1.978,
       "archivedEntries": 90654
     }
   ],
   "families": [
-    {
-      "family": "Benfey",
-      "meanSenseUnitsPerEntry": 2.42,
-      "dicts": 1
-    },
     {
       "family": "Apte",
       "meanSenseUnitsPerEntry": 2.12,
@@ -133,6 +128,11 @@
       "family": "Monier-Williams",
       "meanSenseUnitsPerEntry": 2.001,
       "dicts": 2
+    },
+    {
+      "family": "Benfey",
+      "meanSenseUnitsPerEntry": 1.979,
+      "dicts": 1
     },
     {
       "family": "Wilson",
