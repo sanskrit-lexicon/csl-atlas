@@ -32,6 +32,14 @@
       "units": 1
     },
     {
+      "lemma": "ayoga",
+      "dict": "skd",
+      "year": 1822,
+      "family": "indigenous",
+      "regime": "indigenous",
+      "units": 1
+    },
+    {
       "lemma": "upayoga",
       "dict": "skd",
       "year": 1822,
@@ -238,14 +246,6 @@
       "family": "indigenous",
       "regime": "indigenous",
       "units": 2
-    },
-    {
-      "lemma": "yati",
-      "dict": "skd",
-      "year": 1822,
-      "family": "indigenous",
-      "regime": "indigenous",
-      "units": 3
     },
     {
       "lemma": "atyaya",
@@ -272,6 +272,14 @@
       "units": 8
     },
     {
+      "lemma": "ayoga",
+      "dict": "wil",
+      "year": 1832,
+      "family": "Wilson",
+      "regime": "western",
+      "units": 8
+    },
+    {
       "lemma": "upayoga",
       "dict": "wil",
       "year": 1832,
@@ -473,14 +481,6 @@
     },
     {
       "lemma": "mAla",
-      "dict": "wil",
-      "year": 1832,
-      "family": "Wilson",
-      "regime": "western",
-      "units": 8
-    },
-    {
-      "lemma": "yati",
       "dict": "wil",
       "year": 1832,
       "family": "Wilson",
@@ -505,6 +505,14 @@
     },
     {
       "lemma": "aBiyoga",
+      "dict": "pwg",
+      "year": 1855,
+      "family": "Petersburg",
+      "regime": "western",
+      "units": 3
+    },
+    {
+      "lemma": "ayoga",
       "dict": "pwg",
       "year": 1855,
       "family": "Petersburg",
@@ -720,14 +728,6 @@
       "units": 1
     },
     {
-      "lemma": "yati",
-      "dict": "pwg",
-      "year": 1855,
-      "family": "Petersburg",
-      "regime": "western",
-      "units": 8
-    },
-    {
       "lemma": "atyaya",
       "dict": "ben",
       "year": 1866,
@@ -750,6 +750,14 @@
       "family": "Benfey",
       "regime": "western",
       "units": 3
+    },
+    {
+      "lemma": "ayoga",
+      "dict": "ben",
+      "year": 1866,
+      "family": "Benfey",
+      "regime": "western",
+      "units": 1
     },
     {
       "lemma": "upayoga",
@@ -797,7 +805,7 @@
       "year": 1866,
       "family": "Benfey",
       "regime": "western",
-      "units": 15
+      "units": 14
     },
     {
       "lemma": "kAya",
@@ -853,7 +861,7 @@
       "year": 1866,
       "family": "Benfey",
       "regime": "western",
-      "units": 4
+      "units": 2
     },
     {
       "lemma": "jIvana",
@@ -960,14 +968,6 @@
       "units": 8
     },
     {
-      "lemma": "yati",
-      "dict": "ben",
-      "year": 1866,
-      "family": "Benfey",
-      "regime": "western",
-      "units": 5
-    },
-    {
       "lemma": "atyaya",
       "dict": "mw72",
       "year": 1872,
@@ -990,6 +990,14 @@
       "family": "Monier-Williams",
       "regime": "western",
       "units": 4
+    },
+    {
+      "lemma": "ayoga",
+      "dict": "mw72",
+      "year": 1872,
+      "family": "Monier-Williams",
+      "regime": "western",
+      "units": 13
     },
     {
       "lemma": "upayoga",
@@ -1200,14 +1208,6 @@
       "units": 30
     },
     {
-      "lemma": "yati",
-      "dict": "mw72",
-      "year": 1872,
-      "family": "Monier-Williams",
-      "regime": "western",
-      "units": 19
-    },
-    {
       "lemma": "atyaya",
       "dict": "vcp",
       "year": 1873,
@@ -1225,6 +1225,14 @@
     },
     {
       "lemma": "aBiyoga",
+      "dict": "vcp",
+      "year": 1873,
+      "family": "indigenous",
+      "regime": "indigenous",
+      "units": 1
+    },
+    {
+      "lemma": "ayoga",
       "dict": "vcp",
       "year": 1873,
       "family": "indigenous",
@@ -1440,14 +1448,6 @@
       "units": 1
     },
     {
-      "lemma": "yati",
-      "dict": "vcp",
-      "year": 1873,
-      "family": "indigenous",
-      "regime": "indigenous",
-      "units": 1
-    },
-    {
       "lemma": "atyaya",
       "dict": "ap90",
       "year": 1890,
@@ -1470,6 +1470,14 @@
       "family": "Apte",
       "regime": "western",
       "units": 5
+    },
+    {
+      "lemma": "ayoga",
+      "dict": "ap90",
+      "year": 1890,
+      "family": "Apte",
+      "regime": "western",
+      "units": 15
     },
     {
       "lemma": "upayoga",
@@ -1680,14 +1688,6 @@
       "units": 7
     },
     {
-      "lemma": "yati",
-      "dict": "ap90",
-      "year": 1890,
-      "family": "Apte",
-      "regime": "western",
-      "units": 9
-    },
-    {
       "lemma": "atyaya",
       "dict": "cae",
       "year": 1891,
@@ -1705,6 +1705,14 @@
     },
     {
       "lemma": "aBiyoga",
+      "dict": "cae",
+      "year": 1891,
+      "family": "Cappeller",
+      "regime": "western",
+      "units": 2
+    },
+    {
+      "lemma": "ayoga",
       "dict": "cae",
       "year": 1891,
       "family": "Cappeller",
@@ -1920,14 +1928,6 @@
       "units": 3
     },
     {
-      "lemma": "yati",
-      "dict": "cae",
-      "year": 1891,
-      "family": "Cappeller",
-      "regime": "western",
-      "units": 5
-    },
-    {
       "lemma": "atyaya",
       "dict": "mw",
       "year": 1899,
@@ -1950,6 +1950,14 @@
       "family": "Monier-Williams",
       "regime": "western",
       "units": 4
+    },
+    {
+      "lemma": "ayoga",
+      "dict": "mw",
+      "year": 1899,
+      "family": "Monier-Williams",
+      "regime": "western",
+      "units": 11
     },
     {
       "lemma": "upayoga",
@@ -2160,14 +2168,6 @@
       "units": 9
     },
     {
-      "lemma": "yati",
-      "dict": "mw",
-      "year": 1899,
-      "family": "Monier-Williams",
-      "regime": "western",
-      "units": 15
-    },
-    {
       "lemma": "atyaya",
       "dict": "sch",
       "year": 1928,
@@ -2190,6 +2190,14 @@
       "family": "Petersburg",
       "regime": "western",
       "units": 1
+    },
+    {
+      "lemma": "ayoga",
+      "dict": "sch",
+      "year": 1928,
+      "family": "Petersburg",
+      "regime": "western",
+      "units": 2
     },
     {
       "lemma": "upayoga",
@@ -2400,14 +2408,6 @@
       "units": 1
     },
     {
-      "lemma": "yati",
-      "dict": "sch",
-      "year": 1928,
-      "family": "Petersburg",
-      "regime": "western",
-      "units": 2
-    },
-    {
       "lemma": "atyaya",
       "dict": "ap",
       "year": 1957,
@@ -2430,6 +2430,14 @@
       "family": "Apte",
       "regime": "western",
       "units": 5
+    },
+    {
+      "lemma": "ayoga",
+      "dict": "ap",
+      "year": 1957,
+      "family": "Apte",
+      "regime": "western",
+      "units": 17
     },
     {
       "lemma": "upayoga",
@@ -2638,14 +2646,6 @@
       "family": "Apte",
       "regime": "western",
       "units": 3
-    },
-    {
-      "lemma": "yati",
-      "dict": "ap",
-      "year": 1957,
-      "family": "Apte",
-      "regime": "western",
-      "units": 9
     }
   ]
 }

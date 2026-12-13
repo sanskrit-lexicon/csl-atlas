@@ -18,6 +18,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { dictExists } from "./lib/dict-parser.mjs";
+import { licenseFields } from "./lib/dataset-meta.mjs";
+import { recordRolesFor } from "./lib/r2-checkpoint-labels.mjs";
 import {
   R2_ANCHOR_LEMMAS,
   R2_DICTS,
@@ -65,7 +67,8 @@ export function buildLemmaPayload(lemmaRows) {
       sense: localIdOf(row),
       text: clip(row.text),
       cluster: row.parserFamily, // archived "cluster" == parser family/cluster
-      n_anchor: (row.sanskritAnchors ?? []).length
+      n_anchor: (row.sanskritAnchors ?? []).length,
+      ...(row.windowLabel ? { window: row.windowLabel } : {})
     });
   }
 
@@ -105,9 +108,13 @@ function rowsForLemma(target) {
   const rows = [];
   for (const dict of R2_DICTS) {
     if (!dictExists(dict.code)) continue;
+    // Checkpoint-ruled record roles (div-source-scope) only LABEL rows here:
+    // the explorer keeps every source row and never folds a supplement into
+    // the target series count without an approved folding rule.
+    const recordRoles = recordRolesFor(target.lemma, dict.code);
     const { rows: r } = dict.split === "reverse-equivalent"
       ? buildReverseRows(target, dict)
-      : buildNormalRows(target, dict);
+      : buildNormalRows(target, dict, recordRoles ? { recordRoles } : {});
     rows.push(...r);
   }
   return rows;
@@ -142,6 +149,14 @@ function main() {
   for (const target of R2_ANCHOR_LEMMAS) {
     const rows = rowsForLemma(target);
     const payload = buildLemmaPayload(rows);
+    // Checkpoint window census: how many rows the ruled labels put in the
+    // target series vs in retained side evidence. Reported, never used to
+    // drop rows or to tune a count.
+    const windowRows = {};
+    for (const row of rows) {
+      if (!row.windowLabel) continue;
+      windowRows[row.windowLabel] = (windowRows[row.windowLabel] || 0) + 1;
+    }
 
     // per-dict sense-unit jsonl rows (contract: senses_<dict>.jsonl)
     for (const row of rows) {
@@ -154,6 +169,10 @@ function main() {
         senseId: row.senseId,
         parserFamily: row.parserFamily,
         splitConfidence: row.splitConfidence,
+        ...(row.markerLabel != null ? { markerLabel: row.markerLabel } : {}),
+        ...(row.markerClass ? { markerClass: row.markerClass } : {}),
+        ...(row.sourceRecordRole ? { sourceRecordRole: row.sourceRecordRole } : {}),
+        ...(row.windowLabel ? { windowLabel: row.windowLabel } : {}),
         text: clip(row.text),
         sanskritAnchors: row.sanskritAnchors,
         citationAnchors: row.citationAnchors,
@@ -167,6 +186,7 @@ function main() {
     totalAlignmentRows += alignCount;
 
     writeJson(path.join(OUT_DIR, `r2_align_${target.lemma}.json`), {
+      ...licenseFields(),
       schemaVersion: "0.1.0",
       status: "source-backed-r2-explorer",
       claim: "R2 explorer payload regenerated from current csl-orig; archive parity is a comparison signal.",
@@ -177,7 +197,8 @@ function main() {
         alignmentRows: alignCount,
         crossAlignmentRows: payload.alignments.filter(r => r.cross).length,
         archivedSenseRows: archive?.byLemma[target.lemma]?.senses ?? null,
-        archivedAlignmentRows: archive?.byLemma[target.lemma]?.alignments ?? null
+        archivedAlignmentRows: archive?.byLemma[target.lemma]?.alignments ?? null,
+        checkpointWindowRows: windowRows
       },
       ...payload
     });
@@ -188,6 +209,7 @@ function main() {
       alignmentRows: alignCount,
       archivedSenseRows: archive?.byLemma[target.lemma]?.senses ?? null,
       archivedAlignmentRows: archive?.byLemma[target.lemma]?.alignments ?? null,
+      checkpointWindowRows: windowRows,
       dicts: Object.keys(payload.senses).sort()
     });
   }
@@ -200,6 +222,7 @@ function main() {
   }
 
   writeJson(SUMMARY_OUT, {
+    ...licenseFields(),
     schemaVersion: "0.1.0",
     status: "source-backed-r2-explorer",
     claim: "R2 explorer coverage rebuilt from current local csl-orig anchor rows.",

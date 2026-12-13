@@ -1,4 +1,4 @@
-_Created: 06-06-2026 · Last updated: 05-09-2026_
+_Created: 06-06-2026 · Last updated: 13-12-2026_
 
 # R2 Rebuild Contract
 
@@ -128,6 +128,50 @@ archived German↔English *dharma* alignment (`pwg#b) ~ ap#3` on `suhfdDarmo`)
 is still not reproduced by the restored splitter — blocked on applying the
 ruled `div-source-scope` labels (checkpoint rulings exist since 2026-06-12;
 only the YAT semicolon counter is applied), and now flagged in the paper's §4/§7.
+
+**Re-verified (13-12-2026) — H8895: div-source-scope labels applied; dharma
+alignment drift explained.** Executed by SubQ Savant 1.4 Free
+(`subq-savant-1.4-free`); the handoff was named for OxAlpha, which is tier
+provenance only (H3688). All four generators re-ran twice against
+`../csl-orig/v02` at its current checkout (`05025df`, local branch
+`batch/202612-corrections`); the second run is byte-identical (unchanged
+`git diff data/lexico/` hash). Overlay preservation: `npm run
+build-r2-checkpoint-review` without `--reseed` left all 10 human records
+untouched and `npm run validate-review-reports` exits 0. `npm test` is green
+(469 tests, 0 fail).
+
+Documented drift vs the 2026-07-04 committed outputs (recorded, not tuned away):
+senseRows 1,751→1,752; alignmentRows 128→131; rama alignments 30→29;
+bodhisattva 16→17 senses and 8→12 alignments; H1 r 0.035→0.063 (archived 0.06,
+same conclusion); H1 panel r 0.093→0.104; H2/H3R values unchanged (cited 0.768;
+wil→shs overlap 0.906). The main `csl-orig` driver is BEN homonym markup added
+upstream on 2026-07-29 (ben entries 17,310→25,062 in the H1 slice), plus the
+2026-12 correction batch on pw/pwg.
+
+Applied labels (the `div-source-scope` rulings of 2026-06-12): record roles now
+live in `scripts/lib/r2-checkpoint-labels.mjs` (for dharma PWG: L36241
+`target-primary-series`, L76490 `same-headword-supplement`; for gam PWG: L21814
+primary, L72578/L119742 supplements, L21815 `separate-homonym`) and are emitted
+on rows as `sourceRecordRole`, `windowLabel`, and `markerClass`. No row is
+dropped and no count is tuned to the archive. A real window bug was fixed:
+`PWG_NUMBERED_SENSE` accepted only ASCII `1)` while PWG prints `1〉` (U+3009), so
+`divSourceWindow` matched zero real rows before; after the fix the dharma
+window is 11 rows (archived 5, ratio 2.2 instead of 4) and the gam window 8
+(archived 30).
+
+The *dharma* alignment `pwg#b) ~ ap#3` on `suhfdDarmo` is **not reproduced**;
+the drift is exact: both sides are the same source spans (PWG L36241 `b〉`; AP
+L17918 sense 3). The archived shared set is `ls:H.`, `s:eka`, `s:eva`,
+`s:suhfdDarmo`, `s:yaH`; the restored splitter shares `s:eka`, `s:eva`,
+`s:suhfdDarmo`. A source probe with uncapped Sanskrit anchors and per-token
+`<ls>` text recovers exactly the archived five, so the gap is anchor POLICY,
+not the labels: (1) `anchorSets()` caps Sanskrit anchors at 80 after an
+alphabetical sort, dropping `yaH`; (2) citation anchors keep the full `H. 1379`
+/ `H. an` text instead of the bare siglum `H.`. Even under that archive policy
+the pair scores J≈0.037 (above the archive's own 0.02 admission threshold) but
+falls under the 30-pair per-lemma display cap (cutoff 0.049 here) because the
+restored splitter emits 1,752 sense rows against the archive's 445. Fixing it
+would need a new checkpoint on anchor extraction and caps, not a label change.
 
 **Restored (2026-06-09) — H2/H3R slice.** NB the specific values in this
 block were later superseded by the #123–#134 hypothesis-rigor arc (2026-06-15/16:

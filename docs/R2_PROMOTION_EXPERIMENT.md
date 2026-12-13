@@ -1,8 +1,6 @@
-_Created: 12-06-2026 · Last updated: 05-09-2026_
-
 # R2 Parser-Promotion Experiment
 
-Date: 2026-06-13
+Date: 2026-12-13
 
 Status: generated experiment report. This applies the reviewed checkpoint
 window rules to the source-backed anchor rows. It is not a splitter change,
@@ -23,13 +21,13 @@ not a public R2 page update, and not a scholar-reviewed sense decision layer.
 | Row | Disposition | Source rows | Window rows | Archive | Ratio before | Ratio after | Outcome |
 |---|---|---:|---:|---:|---:|---:|---|
 | `r2-drift:dharma:ae` | promote-parser-candidate | 66 | 18 | 24 | 2.750 | 0.750 | window-applied |
-| `r2-drift:dharma:pwg` | promote-parser-candidate | 21 | 11 | 5 | 4.200 | 2.200 | window-applied |
+| `r2-drift:dharma:pwg` | promote-parser-candidate | 20 | 11 | 5 | 4.000 | 2.200 | window-applied |
 | `r2-drift:dharma:skd` | promote-parser-candidate | 15 | 1 | 4 | 3.750 | 0.250 | window-applied |
 | `r2-drift:dharma:vcp` | promote-parser-candidate | 27 | 9 | 9 | 3.000 | 1.000 | window-applied |
 | `r2-drift:gam:ae` | retain-side-evidence | 243 | — | 30 | 8.100 | — | side-evidence-retained |
 | `r2-drift:gam:ap` | control-only | 16 | 16 | 16 | 1.000 | 1.000 | parity-confirmed |
 | `r2-drift:gam:ben` | promote-parser-candidate | 172 | 9 | 23 | 7.478 | 0.391 | window-applied |
-| `r2-drift:gam:pwg` | promote-parser-candidate | 353 | 7 | 30 | 11.767 | 0.233 | window-applied |
+| `r2-drift:gam:pwg` | promote-parser-candidate | 295 | 8 | 30 | 9.833 | 0.267 | window-applied |
 | `r2-drift:iti:ap` | retain-side-evidence | 3 | — | 5 | 0.600 | — | side-evidence-retained |
 | `r2-drift:rama:ben` | promote-parser-candidate | 15 | 7 | 7 | 2.143 | 1.000 | window-applied |
 
@@ -45,7 +43,7 @@ not a public R2 page update, and not a scholar-reviewed sense decision layer.
 ### `r2-drift:dharma:pwg`
 
 - `target-primary-series`: 11
-- `same-headword-supplement`: 7
+- `same-headword-supplement`: 6
 - `candidate-sense-marker`: 2
 - `preface-or-proxy`: 1
 
@@ -70,10 +68,10 @@ not a public R2 page update, and not a scholar-reviewed sense decision layer.
 
 ### `r2-drift:gam:pwg`
 
-- `prefixed-or-derived-series`: 240
-- `same-headword-supplement`: 100
-- `target-primary-series`: 7
-- `candidate-sense-marker`: 4
+- `prefixed-or-derived-series`: 185
+- `same-headword-supplement`: 72
+- `candidate-sense-marker`: 28
+- `target-primary-series`: 8
 - `preface-or-proxy`: 1
 - `separate-homonym`: 1
 
@@ -91,5 +89,3 @@ not a public R2 page update, and not a scholar-reviewed sense decision layer.
 - Indigenous iti-unit classification is heuristic (authority hints/quotation markers, then >350-char prose as discussion) and is a labeling experiment, not a scholar-reviewed sense decision.
 - AE windows apply to the reviewed nominal lemma only; verbal reverse rows remain side evidence per r2-drift:gam:ae.
 - No existing R2 output (senses, H1, H2H3, explorer) is modified; this artifact is additive.
-
-_Dr. Mārcis Gasūns_

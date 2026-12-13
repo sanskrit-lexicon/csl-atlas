@@ -11,6 +11,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { iterateDict } from "./lib/dict-parser.mjs";
 import { R2_DICTS, splitRecord, cleanText, jaccard } from "./build-r2-source-anchors.mjs";
+import { licenseFields } from "./lib/dataset-meta.mjs";
 
 const OUT_DIR = path.resolve(process.cwd(), "data", "lexico");
 const OUT_FILE = path.join(OUT_DIR, "r2_h2h3.json");
@@ -512,12 +513,14 @@ async function main() {
   process.stderr.write(`H2 threshold sensitivity: ${thresholdGrid.map(g => g.threshold + ':' + (g.fitOk ? 'OR' + g.controlledOddsRatio + '/p' + (g.citedP ?? 'NA') : 'sep')).join(' ')} -> ${anySignificant ? 'THRESHOLD-DEPENDENT' : 'robust'}\n`);
 
   fs.writeFileSync(path.join(OUT_DIR, "r2_h2_senses.json"), JSON.stringify({
+    ...licenseFields(),
     schemaVersion: "0.1.0", generatedBy: "npm run build-r2-h2h3",
     note: "Per-ancestor-sense rows for the H2 confound-controlled analysis.",
     rows: h2Rows,
   }, null, 2));
 
   const output = {
+    ...licenseFields(),
     schemaVersion: "0.1.0",
     generatedBy: "npm run build-r2-h2h3",
     panel,

@@ -56,6 +56,16 @@ test("divSourceWindow excludes unnumbered prefaces and counts dharma-style enume
   assert.equal(labeled[0].windowLabel, "preface-or-proxy");
 });
 
+test("divSourceWindow reads the printed PWG enumeration form 1〉 (U+3009)", () => {
+  const roles = DIV_SOURCE_RECORD_ROLES["r2-drift:dharma:pwg"];
+  const rows = [
+    { blockIds: ["36241"], markerLabel: "1", splitConfidence: "explicit", text: "1〉 {%Satzung, Ordnung%};" },
+    { blockIds: ["36241"], markerLabel: "1", splitConfidence: "explicit", text: "— 2〉 {%die Natur%}" }
+  ];
+  const labeled = divSourceWindow(rows, roles, ["target-primary-series"]);
+  assert.deepEqual(labeled.map(item => item.inWindow), [true, true]);
+});
+
 test("markerRunWindow keeps the bare root and splits derivative vs preverb runs", () => {
   const rows = [
     { splitConfidence: "lumped-proxy" },                          // preface

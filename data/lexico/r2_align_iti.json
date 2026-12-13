@@ -11,9 +11,10 @@
   "counts": {
     "senseRows": 144,
     "alignmentRows": 30,
-    "crossAlignmentRows": 13,
+    "crossAlignmentRows": 16,
     "archivedSenseRows": 69,
-    "archivedAlignmentRows": 30
+    "archivedAlignmentRows": 30,
+    "checkpointWindowRows": {}
   },
   "senses": {
     "mw": [
@@ -259,31 +260,31 @@
       },
       {
         "sense": "1",
-        "text": "1. Thus, Man. 2, 237.",
+        "text": "1. Thus, Man. 2, 237 .",
         "cluster": "western",
         "n_anchor": 0
       },
       {
         "sense": "2",
-        "text": "2. It is used in quoting words or thoughts of one's self or some other: Man. 2, 129, tāṃ brūyād bhavatīti , He may address her thus ( i. e. by the wo...",
+        "text": "2. It is used in quoting words or thoughts of one's self or some other: Man. 2, 129 , tāṃ brūyād bhavatīti , He may address her thus ( i. e. by the w...",
         "cluster": "western",
         "n_anchor": 0
       },
       {
         "sense": "3",
-        "text": "3. It often follows a question without expressing a distinct meaning, e. g. Hit. 53, 18.",
+        "text": "3. It often follows a question without expressing a distinct meaning, e. g. Hit. 53, 18 .",
         "cluster": "western",
         "n_anchor": 0
       },
       {
         "sense": "4",
-        "text": "4. It is used to denote the conclusion of a book or chapter, Rām. 1, end.",
+        "text": "4. It is used to denote the conclusion of a book or chapter, Rām. 1, end .",
         "cluster": "western",
         "n_anchor": 0
       },
       {
         "sense": "5",
-        "text": "5. With preceding kim , Why, Daśak. in Chr. 197, 22.",
+        "text": "5. With preceding kim , Why, Daśak. in Chr. 197, 22 .",
         "cluster": "western",
         "n_anchor": 0
       }
@@ -1014,15 +1015,6 @@
       "cross": false
     },
     {
-      "a": "mw#bundle",
-      "b": "ben#2",
-      "j": 0.111,
-      "shared": [
-        "ls:MBh"
-      ],
-      "cross": false
-    },
-    {
       "a": "pwg#5",
       "b": "cae#bundle",
       "j": 0.077,
@@ -1244,15 +1236,6 @@
       "cross": true
     },
     {
-      "a": "pw#bundle",
-      "b": "ben#5",
-      "j": 0.034,
-      "shared": [
-        "ls:Chr"
-      ],
-      "cross": false
-    },
-    {
       "a": "pwg#6",
       "b": "cae#bundle",
       "j": 0.034,
@@ -1280,15 +1263,6 @@
       "cross": true
     },
     {
-      "a": "pw#bundle",
-      "b": "ben#2",
-      "j": 0.031,
-      "shared": [
-        "ls:Chr"
-      ],
-      "cross": false
-    },
-    {
       "a": "pwg#2",
       "b": "pw#bundle",
       "j": 0.03,
@@ -1297,6 +1271,38 @@
         "s:ityeva"
       ],
       "cross": false
+    },
+    {
+      "a": "ap90#2",
+      "b": "ae#equiv",
+      "j": 0.029,
+      "shared": [
+        "s:ca",
+        "s:evaM",
+        "s:kiM",
+        "s:mA",
+        "s:na"
+      ],
+      "cross": true
+    },
+    {
+      "a": "pwg#5",
+      "b": "ae#equiv",
+      "j": 0.029,
+      "shared": [
+        "s:kimiti"
+      ],
+      "cross": true
+    },
+    {
+      "a": "skd#2",
+      "b": "ae#equiv",
+      "j": 0.029,
+      "shared": [
+        "s:taTA",
+        "s:yaTA"
+      ],
+      "cross": true
     }
   ]
 }

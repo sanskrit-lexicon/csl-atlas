@@ -11,10 +11,11 @@
   ],
   "counts": {
     "senseRows": 202,
-    "alignmentRows": 30,
+    "alignmentRows": 29,
     "crossAlignmentRows": 10,
     "archivedSenseRows": 81,
-    "archivedAlignmentRows": 13
+    "archivedAlignmentRows": 13,
+    "checkpointWindowRows": {}
   },
   "senses": {
     "mw": [
@@ -974,7 +975,7 @@
       },
       {
         "sense": "2",
-        "text": "2. A name of Lakṣmī, Pañc. 46, 8. -- Comp. ¦ Manas- , see s.v. manorama .",
+        "text": "2. A name of Lakṣmī, Pañc. 46, 8 . -- Comp.",
         "cluster": "western",
         "n_anchor": 0
       },
@@ -1022,7 +1023,7 @@
       },
       {
         "sense": "4",
-        "text": "4. A sort of deer. III. f. mā , A beautiful female, Vikr. d. 114; Amar. 58. -- Comp. ¦ Paraśu- , m. the first of the three renowned Rāmas, the son of...",
+        "text": "4. A sort of deer. III. f. mā , A beautiful female, Vikr. d. 114 ; Amar. 58 . -- Comp. -- Cf. rāma-candra .",
         "cluster": "western",
         "n_anchor": 1
       }
@@ -1320,15 +1321,6 @@
       "j": 0.2,
       "shared": [
         "s:mano"
-      ],
-      "cross": false
-    },
-    {
-      "a": "mw#bundle",
-      "b": "ben#4",
-      "j": 0.143,
-      "shared": [
-        "ls:MBh"
       ],
       "cross": false
     },
