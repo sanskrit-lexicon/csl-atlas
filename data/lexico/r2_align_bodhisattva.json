@@ -12,11 +12,12 @@
     "bodhisattva"
   ],
   "counts": {
-    "senseRows": 16,
-    "alignmentRows": 8,
-    "crossAlignmentRows": 6,
+    "senseRows": 17,
+    "alignmentRows": 12,
+    "crossAlignmentRows": 8,
     "archivedSenseRows": 12,
-    "archivedAlignmentRows": 1
+    "archivedAlignmentRows": 1,
+    "checkpointWindowRows": {}
   },
   "senses": {
     "mw": [
@@ -87,6 +88,14 @@
         "n_anchor": 0
       }
     ],
+    "ben": [
+      {
+        "sense": "bundle",
+        "text": "boDi- + sattva ¦ Bodhi- + sattva , m. a Bauddha saint.",
+        "cluster": "western",
+        "n_anchor": 2
+      }
+    ],
     "bhs": [
       {
         "sense": "bundle",
@@ -136,6 +145,26 @@
   },
   "alignments": [
     {
+      "a": "ben#bundle",
+      "b": "wil#bundle",
+      "j": 0.667,
+      "shared": [
+        "s:boDi",
+        "s:sattva"
+      ],
+      "cross": false
+    },
+    {
+      "a": "mw#bundle",
+      "b": "ben#bundle",
+      "j": 0.286,
+      "shared": [
+        "s:boDi",
+        "s:sattva"
+      ],
+      "cross": false
+    },
+    {
       "a": "mw#bundle",
       "b": "wil#bundle",
       "j": 0.25,
@@ -156,9 +185,27 @@
       "cross": false
     },
     {
+      "a": "ben#bundle",
+      "b": "skd#1",
+      "j": 0.167,
+      "shared": [
+        "s:boDi"
+      ],
+      "cross": true
+    },
+    {
       "a": "wil#bundle",
       "b": "skd#1",
       "j": 0.143,
+      "shared": [
+        "s:boDi"
+      ],
+      "cross": true
+    },
+    {
+      "a": "ben#bundle",
+      "b": "vcp#1",
+      "j": 0.125,
       "shared": [
         "s:boDi"
       ],

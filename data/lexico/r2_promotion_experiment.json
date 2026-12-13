@@ -4,7 +4,7 @@
   "schemaVersion": "1.0.0",
   "status": "promotion-experiment",
   "claim": "Reviewed checkpoint window rules applied to source-backed R2 anchor rows; non-window rows retained as labeled side evidence.",
-  "generatedAt": "2026-06-13T06:56:27.400Z",
+  "generatedAt": "2026-12-13T08:48:44.090Z",
   "generatedBy": "npm run build-r2-promotion-experiment",
   "sourcePath": "src/data/review/r2-checkpoint-review.json",
   "inputs": [
@@ -72,17 +72,17 @@
         "supplement-marker"
       ],
       "archivedSenseRows": 5,
-      "sourceSenseRows": 21,
+      "sourceSenseRows": 20,
       "windowRows": 11,
-      "sideEvidenceRows": 10,
+      "sideEvidenceRows": 9,
       "windowLabelCounts": {
         "target-primary-series": 11,
-        "same-headword-supplement": 7,
+        "same-headword-supplement": 6,
         "candidate-sense-marker": 2,
         "preface-or-proxy": 1
       },
       "outcome": "window-applied",
-      "ratioBefore": 4.2,
+      "ratioBefore": 4,
       "ratioAfter": 2.2
     },
     {
@@ -215,20 +215,20 @@
         "supplement-marker"
       ],
       "archivedSenseRows": 30,
-      "sourceSenseRows": 353,
-      "windowRows": 7,
-      "sideEvidenceRows": 346,
+      "sourceSenseRows": 295,
+      "windowRows": 8,
+      "sideEvidenceRows": 287,
       "windowLabelCounts": {
-        "prefixed-or-derived-series": 240,
-        "same-headword-supplement": 100,
-        "target-primary-series": 7,
-        "candidate-sense-marker": 4,
+        "prefixed-or-derived-series": 185,
+        "same-headword-supplement": 72,
+        "candidate-sense-marker": 28,
+        "target-primary-series": 8,
         "preface-or-proxy": 1,
         "separate-homonym": 1
       },
       "outcome": "window-applied",
-      "ratioBefore": 11.767,
-      "ratioAfter": 0.233
+      "ratioBefore": 9.833,
+      "ratioAfter": 0.267
     },
     {
       "reviewId": "r2-drift:iti:ap",

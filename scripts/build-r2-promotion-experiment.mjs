@@ -26,7 +26,12 @@ import {
   splitRecord,
   indigenousAuthorityHints
 } from "./build-r2-source-anchors.mjs";
-import { generatedAtForPayload, readJsonIfExists } from "./lib/dataset-meta.mjs";
+import { generatedAtForPayload, licenseFields, readJsonIfExists } from "./lib/dataset-meta.mjs";
+import { DIV_SOURCE_RECORD_ROLES } from "./lib/r2-checkpoint-labels.mjs";
+
+// Re-exported for the promotion-experiment tests and for callers that used the
+// map from this module before it moved to lib/r2-checkpoint-labels.mjs.
+export { DIV_SOURCE_RECORD_ROLES };
 
 const OUT_DIR = path.resolve(process.cwd(), "data", "lexico");
 const REVIEW_PATH = path.resolve(process.cwd(), "src", "data", "review", "r2-checkpoint-review.json");
@@ -34,22 +39,9 @@ const SUMMARY_PATH = path.join(OUT_DIR, "r2_source_anchor_summary.json");
 const JSON_OUT = path.join(OUT_DIR, "r2_promotion_experiment.json");
 const DOC_OUT = path.resolve(process.cwd(), "docs", "R2_PROMOTION_EXPERIMENT.md");
 
-// Reviewed record roles for the div-source-scope packet. These are the
-// record-level assignments recorded by the human reviewer in the checkpoint
-// notes (reviewIds r2-drift:gam:pwg and r2-drift:dharma:pwg); the experiment
-// applies them, it does not infer them.
-export const DIV_SOURCE_RECORD_ROLES = Object.freeze({
-  "r2-drift:gam:pwg": Object.freeze({
-    21814: "target-primary-series",
-    72578: "same-headword-supplement",
-    119742: "same-headword-supplement",
-    21815: "separate-homonym"
-  }),
-  "r2-drift:dharma:pwg": Object.freeze({
-    36241: "target-primary-series",
-    76490: "same-headword-supplement"
-  })
-});
+// Reviewed record roles for the div-source-scope packet live in
+// scripts/lib/r2-checkpoint-labels.mjs; the experiment applies them, it does
+// not infer them.
 
 function normalizeAnchor(token) {
   return normalizeLemma(token).normalized.replace(/^[-.]+|[-.]+$/g, "");
@@ -84,12 +76,13 @@ export function classifyItiUnit(text, dictCode) {
   return "definition-iti-unit";
 }
 
-// PWG prints its own sense enumeration in the entry text ("— 1)", "— 2)" at
-// <div n="1">, letters at n="2", Greek at n="3"); the <div n> attribute is a
-// DEPTH marker, not a sense number. The promoted window therefore follows the
-// print's enumeration: numbered top-level divisions of the target-primary
-// record, before the first <div n="p"> preverb block.
-const PWG_NUMBERED_SENSE = /^[—–-]?\s*\d+\)/;
+// PWG prints its own sense enumeration in the entry text ("1〉", "a〉", "b〉"
+// at <div n="1">/<div n="2">, "p" for preverb blocks); the U+3009 "〉" is the
+// normal printed form, ASCII ")" appears only in a few places. The <div n>
+// attribute is a DEPTH marker, not a sense number. The promoted window
+// therefore follows the print's enumeration: numbered top-level divisions of
+// the target-primary record, before the first <div n="p"> preverb block.
+const PWG_NUMBERED_SENSE = /^[—–-]?\s*\d+\s*[〉)]/;
 
 /** Window for the PWG div-source-scope packet: the target-primary record's
  *  own numbered top-level senses. Subdivisions, preverb/derived blocks,
@@ -357,6 +350,7 @@ function runExperiment() {
 
 function buildPayload(results, warnings) {
   return {
+    ...licenseFields(),
     schemaVersion: "1.0.0",
     status: "promotion-experiment",
     claim: "Reviewed checkpoint window rules applied to source-backed R2 anchor rows; non-window rows retained as labeled side evidence.",

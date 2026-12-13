@@ -14,8 +14,8 @@
   ],
   "counts": {
     "lemmaCount": 5,
-    "senseRows": 1751,
-    "alignmentRows": 128,
+    "senseRows": 1752,
+    "alignmentRows": 131,
     "archivedSenseRows": 445,
     "archivedAlignmentRows": 104
   },
@@ -26,6 +26,14 @@
       "alignmentRows": 30,
       "archivedSenseRows": 120,
       "archivedAlignmentRows": 30,
+      "checkpointWindowRows": {
+        "preface-or-proxy": 1,
+        "candidate-sense-marker": 137,
+        "cross-reference-only": 19,
+        "prefixed-or-derived-series": 65,
+        "separate-homonym": 1,
+        "supplement-marker": 72
+      },
       "dicts": [
         "ae",
         "ap",
@@ -45,6 +53,11 @@
       "alignmentRows": 30,
       "archivedSenseRows": 163,
       "archivedAlignmentRows": 30,
+      "checkpointWindowRows": {
+        "preface-or-proxy": 1,
+        "candidate-sense-marker": 13,
+        "supplement-marker": 6
+      },
       "dicts": [
         "ae",
         "ap",
@@ -65,9 +78,10 @@
     {
       "lemma": "rama",
       "senseRows": 202,
-      "alignmentRows": 30,
+      "alignmentRows": 29,
       "archivedSenseRows": 81,
       "archivedAlignmentRows": 13,
+      "checkpointWindowRows": {},
       "dicts": [
         "ae",
         "ap",
@@ -90,6 +104,7 @@
       "alignmentRows": 30,
       "archivedSenseRows": 69,
       "archivedAlignmentRows": 30,
+      "checkpointWindowRows": {},
       "dicts": [
         "ae",
         "ap",
@@ -107,12 +122,14 @@
     },
     {
       "lemma": "bodhisattva",
-      "senseRows": 16,
-      "alignmentRows": 8,
+      "senseRows": 17,
+      "alignmentRows": 12,
       "archivedSenseRows": 12,
       "archivedAlignmentRows": 1,
+      "checkpointWindowRows": {},
       "dicts": [
         "ap",
+        "ben",
         "bhs",
         "cae",
         "mw",

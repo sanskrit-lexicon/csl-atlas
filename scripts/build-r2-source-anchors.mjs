@@ -51,6 +51,22 @@ const MARKERS = {
   "dot-squared": /\.\u00B2\s*(\d+)/g
 };
 
+// PWG/PW print their own hierarchy as <div n="..."> markers without closing
+// tags: n="1" is the numbered sense series, n="2" the lettered sub-series,
+// n="p" the preverb/derivative block, n="v" a Vgl. cross-reference. The n
+// value is a DEPTH marker, not a sense number (docs/R2_DIV_SOURCE_SCOPE_LABELS.md).
+export const DIV_MARKER_CLASSES = Object.freeze({
+  "1": "numbered-sense",
+  "2": "lettered-sense",
+  p: "preverb-section",
+  v: "cross-reference"
+});
+
+export function markerClassFor(markerLabel) {
+  if (markerLabel == null) return null;
+  return DIV_MARKER_CLASSES[markerLabel] ?? "other-div";
+}
+
 const SLP_TOKEN = /[A-Za-z][A-Za-z~/\\^']*/g;
 const MARKED_SANSKRIT = [
   /\{#([\s\S]*?)#\}/g,
@@ -356,6 +372,9 @@ function rowFromPart(target, dict, rec, part, extra = {}) {
     parserFamily: dict.parserFamily,
     splitConfidence: part.splitConfidence,
     ...(part.markerLabel != null ? { markerLabel: part.markerLabel } : {}),
+    ...(dict.split === "div" && part.markerLabel != null
+      ? { markerClass: markerClassFor(part.markerLabel) }
+      : {}),
     ...(part.markerRunIndex != null ? { markerRunIndex: part.markerRunIndex } : {}),
     text: cleanText(part.text),
     ...anchors,
@@ -374,7 +393,30 @@ function limitationsFor(dict, part) {
   return limitations;
 }
 
-export function buildNormalRows(target, dict) {
+// Apply the human-ruled `div-source-scope` record roles to one row. Roles are
+// the reviewed record-level assignments (checkpoint ids r2-drift:<lemma>:<dict>);
+// the accepted label vocabulary lives in docs/R2_DIV_SOURCE_SCOPE_LABELS.md and
+// src/data/review/r2-checkpoint-review.json. This only LABELS rows: no row is
+// dropped, no count is tuned to the archive, and human decision fields are
+// never touched.
+export function withCheckpointLabels(row, recordRoles) {
+  const role = recordRoles?.[row.blockIds?.[0]] ?? "unassigned";
+  let windowLabel;
+  if (role === "target-primary-series") {
+    if (row.markerClass === "preverb-section") windowLabel = "prefixed-or-derived-series";
+    else if (row.markerClass === "cross-reference") windowLabel = "cross-reference-only";
+    else if (row.markerClass) windowLabel = "candidate-sense-marker";
+    else windowLabel = "preface-or-proxy";
+  } else if (role === "same-headword-supplement") {
+    windowLabel = "supplement-marker";
+  } else {
+    windowLabel = role;
+  }
+  return { ...row, sourceRecordRole: role, windowLabel };
+}
+
+export function buildNormalRows(target, dict, options = {}) {
+  const recordRoles = options.recordRoles ?? null;
   const lookupKeySet = new Set(target.lookupKeys.map(normalizeAnchor));
   const rows = [];
   let sourceRecordCount = 0;
@@ -382,7 +424,10 @@ export function buildNormalRows(target, dict) {
     const normalized = normalizeAnchor(rec.k1 || "");
     if (!lookupKeySet.has(normalized)) continue;
     sourceRecordCount += 1;
-    for (const part of splitRecord(rec.body || "", dict)) rows.push(rowFromPart(target, dict, rec, part));
+    for (const part of splitRecord(rec.body || "", dict)) {
+      const row = rowFromPart(target, dict, rec, part);
+      rows.push(recordRoles ? withCheckpointLabels(row, recordRoles) : row);
+    }
   }
   return { rows, sourceRecordCount };
 }
