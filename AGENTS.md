@@ -1,4 +1,5 @@
 # AGENTS.md — csl-atlas
+_Created: 15-12-2026 · Last updated: 15-12-2026_
 
 This file orients Codex and other non-Claude agent sessions. The section between the generated-block markers is machine-owned (regenerated from Uprava; hand edits there are overwritten) — add repo-curated content OUTSIDE the markers.
 
@@ -23,3 +24,5 @@ This file orients Codex and other non-Claude agent sessions. The section between
 
 - Domain hazards, conventions, and sync rules: [`CLAUDE.md`](CLAUDE.md).
 - `--reseed` is gated in [`scripts/lib/review-report.mjs`](scripts/lib/review-report.mjs) (tested in [`test/reseed-lock.test.mjs`](test/reseed-lock.test.mjs)); use plain `npm run build-r2-checkpoint-review` without `--reseed`.
+
+_Dr. Mārcis Gasūns_
