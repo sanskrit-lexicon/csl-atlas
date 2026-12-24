@@ -53,7 +53,7 @@ import unicodedata
 
 ROOT_DEFAULT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
-from dataset_meta import license_fields  # noqa: E402
+from dataset_meta import own_license_fields as license_fields  # noqa: E402
 
 INDEX = "data/pd/pd_index_works.tsv"
 AOB_WORKS = "data/pd/pd_aob_declared_works.tsv"

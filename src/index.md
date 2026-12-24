@@ -24,7 +24,7 @@ counts, first source lines, and grammar tokens.
 - **Version:** dataset 1.0.0, repo release `v0.20.0`
 - **DOI (this version):** [10.5281/zenodo.23536487](https://doi.org/10.5281/zenodo.23536487)
 - **DOI (concept, all versions):** [10.5281/zenodo.21419691](https://doi.org/10.5281/zenodo.21419691)
-- **Licence:** CC BY-SA 4.0
+- **Licence:** CC BY-NC-SA 3.0, as in the dictionaries' own headers (the v0.20.0 deposit was published as CC BY-SA 4.0)
 - **OntoLex profile:** [docs/ONTOLEX_PROFILE_CORE_DOSSIER.md](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/ONTOLEX_PROFILE_CORE_DOSSIER.md)
 - **Data statement:** [docs/DATA_STATEMENT_CORE_DOSSIER.md](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/DATA_STATEMENT_CORE_DOSSIER.md)
 
@@ -211,7 +211,7 @@ The Lineage Sankey visualises this collapse — MW's 40,212 hedges *summarise* w
 ---
 
 <div class="footer-attribution">
-Source: CDSL · CC-BY-SA-4.0
+Source: CDSL · CC-BY-NC-SA-3.0
 </div>
 
 <style>

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "generatedBy": "npm run build-benchmark-report",
   "seed": 20261019,
   "sampling": "Stratified by the task's declared stratum, rows ordered inside each stratum by sha256(seed:taskId:reviewId); one row drawn per stratum round-robin until the sample size is reached. Recomputable from this file and the committed queues.",

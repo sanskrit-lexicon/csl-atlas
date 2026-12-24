@@ -29,18 +29,12 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from dataset_meta import licence_for  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 KEYS = ("license", "licence")
-FAMILY_LICENCES = {
-    "schema": ("CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"),
-}
-DEFAULT_LICENCE = ("CC-BY-SA-4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
-
-
-def licence_for(rel_parts):
-    family = rel_parts[0] if len(rel_parts) > 1 else "(root)"
-    return FAMILY_LICENCES.get(family, DEFAULT_LICENCE)
 
 
 def apply_stamp(text, license_value, license_url):

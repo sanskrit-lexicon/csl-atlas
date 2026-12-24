@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { licenseFields, generatedAtForPayload, readJsonIfExists } from "./lib/dataset-meta.mjs";
+import { ownLicenseFields, generatedAtForPayload, readJsonIfExists } from "./lib/dataset-meta.mjs";
 import { checkSchema, parseInventory, semanticChecks, summarize } from "./lib/megastructure.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -65,7 +65,7 @@ export function loadAndCheck({ dir = DATA_DIR, schemaPath = SCHEMA_PATH, invento
 export function buildPayload(catalogues, coverage, { generatedAt } = {}) {
   const payload = {
     schemaVersion: SCHEMA_VERSION,
-    ...licenseFields(),
+    ...ownLicenseFields(),
     generatedAt: generatedAt ?? null,
     generatedBy: GENERATED_BY,
     componentSchema: "data/schema/megastructure-component.schema.json",
@@ -96,7 +96,7 @@ function main() {
     commit,
     generatedAt: payload.generatedAt,
     generatedBy: GENERATED_BY,
-    ...licenseFields(),
+    ...ownLicenseFields(),
     inputs: ["data/schema/megastructure-component.schema.json", "data/megastructure/scan_inventory.tsv", ...catalogueFiles().map((name) => `data/megastructure/${name}`)],
     sourcePins: SOURCE_PINS,
     schemaVersion: SCHEMA_VERSION

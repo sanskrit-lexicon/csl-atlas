@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "status": "source-backed-r2-kosa-fusion",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "claim": "Corpus-scale SKD/VCP iti-unit classification: does the sense/citation split cleanly (separable, the VCP pattern) or fuse into one unit (authority-terminal, the SKD pattern)?",
   "generatedBy": "npm run build-r2-kosa-fusion",
   "sourceRoot": "../csl-orig/v02",

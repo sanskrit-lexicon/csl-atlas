@@ -33,7 +33,7 @@ The seven-volume *Sanskrit-Wörterbuch*, compiled by [Otto von Böhtlingk](https
 | **`<ls>` citations total** | 570,817 |
 | **`<ls>` citations/record** | **4.63** (~4× MW) |
 | **Distinct `<ls>` sigla** | 238,271 |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/PWG](https://github.com/sanskrit-lexicon/PWG) |
 | **Source file** | [`csl-orig/v02/pwg/pwg.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/pwg/pwg.txt) |
 | **CDSL display** | [sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020](https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/web/index.php) |
@@ -144,7 +144,7 @@ Per-dict editorial choices for this chapter:
 - **Source file**: [`csl-orig/v02/pwg/pwg.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/pwg/pwg.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py) (functions `classify_type`, `detect_blocks`)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes PWG block matrix data)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/PWG/blob/main/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/pwg/pwgheader.xml)
 
 ## See also (tools)
 
@@ -155,6 +155,6 @@ Per-dict editorial choices for this chapter:
 
 ---
 
-Source: CDSL `pwg.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `pwg.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

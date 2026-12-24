@@ -19,7 +19,7 @@ export function validatePacket(packet) {
   assert(packet && typeof packet === "object", "packet does not parse");
   assert(packet.schemaVersion === "1.0.0", `unknown schemaVersion ${packet.schemaVersion}`);
   assert(typeof packet.generatedAt === "string" && packet.generatedAt, "generatedAt missing");
-  assert(packet.license === "CC-BY-SA-4.0", "license envelope missing");
+  assert(packet.license === "CC-BY-NC-SA-3.0", "license envelope missing");
 
   // 1. Inputs as declared must exist in the repo.
   const inputPaths = [

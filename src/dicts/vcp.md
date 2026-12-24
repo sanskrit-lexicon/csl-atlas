@@ -34,7 +34,7 @@ title: VCP — Vācaspatyam (1873–1884)
 | **`<ls>` tagged source citations** | **0** |
 | **Inline `iti` citations / record** | **0.26** (much sparser than SKD's 1.70) |
 | **Mean entry length** | 494 characters |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/VCP](https://github.com/sanskrit-lexicon/VCP) |
 | **Source file** | [`csl-orig/v02/vcp/vcp.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/vcp/vcp.txt) |
 
@@ -128,7 +128,7 @@ The four kosha repos that resolve MW's `<ls>L.</ls>` hedge are *prior to* both S
 - **Source file**: [`csl-orig/v02/vcp/vcp.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/vcp/vcp.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py) (same degenerate output as SKD)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes VCP metadata; VCP does not use tagged `<ls>` citation blocks)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/VCP/blob/main/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/vcp/vcpheader.xml)
 
 ## See also (tools + epilogue)
 
@@ -139,6 +139,6 @@ The four kosha repos that resolve MW's `<ls>L.</ls>` hedge are *prior to* both S
 
 ---
 
-Source: CDSL `vcp.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-28 · CC-BY-SA-4.0
+Source: CDSL `vcp.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-28 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

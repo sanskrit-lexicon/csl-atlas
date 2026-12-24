@@ -32,7 +32,7 @@ title: CAE — Cappeller 1891
 | **Genre** | Structured bilingual dictionary (compact) |
 | **`<ls>` citations total** | **0** (no tagged source apparatus) |
 | **Typographic markers** | `*` 1,370× · `†` 903× · `†...†` (combination) |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/CAE](https://github.com/sanskrit-lexicon/CAE) |
 | **Source file** | [`csl-orig/v02/cae/cae.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/cae/cae.txt) |
 | **CDSL display** | [sanskrit-lexicon.uni-koeln.de/scans/CAEScan/2014](https://www.sanskrit-lexicon.uni-koeln.de/scans/CAEScan/2014/web/index.php) |
@@ -137,7 +137,7 @@ Full lineage in [CAE/DATA_DICTIONARY.md](https://github.com/sanskrit-lexicon/CAE
 - **Source file**: [`csl-orig/v02/cae/cae.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/cae/cae.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes CAE block matrix data)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/CAE/blob/main/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/cae/caeheader.xml)
 
 ## See also (tools)
 
@@ -147,6 +147,6 @@ Full lineage in [CAE/DATA_DICTIONARY.md](https://github.com/sanskrit-lexicon/CAE
 
 ---
 
-Source: CDSL `cae.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `cae.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

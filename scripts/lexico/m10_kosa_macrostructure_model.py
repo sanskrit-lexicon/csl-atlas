@@ -47,6 +47,7 @@ GH = os.path.abspath(os.path.join(ROOT, ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "lib"))
 from dataset_meta import (  # noqa: E402
     generated_at_for_payload,
+    licence_for,
     license_fields,
     read_json_if_exists,
 )
@@ -59,10 +60,10 @@ SOURCES = {
              "licence": "GPL-3.0", "title": "Nāmaliṅgānuśāsana (Amarakośa)", "author": "Amarasiṃha",
              "tradition": "Buddhist (attr.)", "date": "~6th c. (trad.)"},
     "ABCH": {"repo": CSL_REPO, "path": "v02/abch/abch.txt", "upstream": "sanskrit-lexicon/csl-orig",
-             "licence": "CC-BY-SA-4.0", "title": "Abhidhānacintāmaṇi", "author": "Hemacandra",
+             "licence": "GPL-3.0", "title": "Abhidhānacintāmaṇi", "author": "Hemacandra",
              "tradition": "Jain", "date": "~12th c."},
     "ARMH": {"repo": CSL_REPO, "path": "v02/armh/armh.txt", "upstream": "sanskrit-lexicon/csl-orig",
-             "licence": "CC-BY-SA-4.0", "title": "Abhidhānaratnamālā", "author": "Halāyudha",
+             "licence": "GPL-3.0", "title": "Abhidhānaratnamālā", "author": "Halāyudha",
              "tradition": "Brahmanical", "date": "~10th c."},
 }
 MW_PATH = os.path.join(CSL_REPO, "v02", "mw", "mw.txt")
@@ -736,7 +737,8 @@ def envelope(code, model, kandas, devices, meas):
     env["schema"] = "data/schema/kosa-macrostructure.schema.json"
     env["generatedBy"] = "scripts/lexico/m10_kosa_macrostructure_model.py"
     env["generatedAt"] = None
-    env.update(license_fields())
+    # the sample follows its source header; scripts/lib/dataset_meta.py lists the exceptions
+    env.update(zip(("license", "licenseUrl"), licence_for(("lexico", f"kosa_model_{code.lower()}_sample.json"))))
     env["kosha"] = OrderedDict([
         ("code", code), ("title", s["title"]), ("author", s["author"]), ("tradition", s["tradition"]),
         ("date", s["date"]), ("source", src_block(code)),
@@ -782,7 +784,7 @@ def main():
     payload.update(license_fields())
     payload["sources"] = OrderedDict((c, src_block(c)) for c in SOURCES)
     payload["sources"]["MW"] = OrderedDict([("upstream", "sanskrit-lexicon/csl-orig"), ("path", "v02/mw/mw.txt"),
-                                            ("revision", git_rev(CSL_REPO)), ("licence", "CC-BY-SA-4.0")])
+                                            ("revision", git_rev(CSL_REPO)), ("licence", "CC-BY-NC-SA-3.0")])
     payload["collation"] = "SLP1 varṇa order: " + VARNA
     payload["devices"] = OrderedDict((c, instances[c]["orderingDevices"]) for c in instances)
     payload["measures"] = measures

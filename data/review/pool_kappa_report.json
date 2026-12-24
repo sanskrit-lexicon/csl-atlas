@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "evidenceLabel": "derived",
   "reviewStatus": "machine-reviewed",
   "ownerRepo": "csl-atlas",
@@ -85,8 +85,8 @@
       "flipRatePct": 0,
       "flipRate": {
         "schemaVersion": "1.0.0",
-        "license": "CC-BY-SA-4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC-BY-NC-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
         "ownerRepo": "csl-atlas",
         "protocol": "https://github.com/gasyoun/Uprava/blob/main/docs/PROTOCOL_BLIND_LLM_SECOND_ANNOTATOR_RELIABILITY_2026.md",
         "preRegistration": "docs/PROTOCOL_POOL_ALPHA_H4_2026-11-18.md",

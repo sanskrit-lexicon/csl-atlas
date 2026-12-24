@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "generatedBy": "npm run build-benchmark-report",
   "benchmarkVersion": "v2",
   "method": "Frozen stratified held-out samples; gold = two independent keys (pool-aNN) or explicit expert labels. No model is trained on the held-out rows. Metrics are macro precision/recall/F1, Cohen's kappa, Krippendorff's alpha (nominal), and seeded bootstrap 95% CIs. Tasks below 10% gold coverage report null scores.",

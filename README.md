@@ -233,7 +233,10 @@ Follows the [Cologne tooling-repo taxonomy](https://github.com/sanskrit-lexicon/
 
 ## License
 
-CC-BY-SA-4.0, matching [MWS](https://github.com/sanskrit-lexicon/MWS). See [`LICENSE`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/LICENSE).
+- **Data derived from the Cologne dictionaries:** CC-BY-NC-SA-3.0, the licence in the dictionaries' own `<code>header.xml` files in `csl-orig`. Non-commercial use only.
+- **Code, site text, and data without dictionary content:** CC-BY-SA-4.0.
+
+The exceptions are listed in [`docs/DATASET_LICENCE_MATRIX.md`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/DATASET_LICENCE_MATRIX.md). See [`LICENSE`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/LICENSE).
 
 Source data: [CDSL csl-orig](https://github.com/sanskrit-lexicon/csl-orig), `mw.txt` 2026-05-29 and sibling dict files. All figures regenerate from JSON data via Python scripts in [MWS papers/microanalysis/figures/scripts/](https://github.com/sanskrit-lexicon/MWS/tree/docs-pass/papers/microanalysis/figures/scripts).
 
@@ -248,7 +251,7 @@ record counts, first source lines, and grammar tokens.
 - **Version:** dataset 1.0.0, repo release `v0.20.0`
 - **DOI (this version):** [`10.5281/zenodo.23536487`](https://doi.org/10.5281/zenodo.23536487)
 - **DOI (concept, all versions):** [`10.5281/zenodo.21419691`](https://doi.org/10.5281/zenodo.21419691)
-- **Licence:** CC BY-SA 4.0
+- **Licence:** CC BY-NC-SA 3.0, as in the dictionaries' own headers (the v0.20.0 deposit was published as CC BY-SA 4.0)
 - **OntoLex profile:** [`docs/ONTOLEX_PROFILE_CORE_DOSSIER.md`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/ONTOLEX_PROFILE_CORE_DOSSIER.md)
 - **Data statement:** [`docs/DATA_STATEMENT_CORE_DOSSIER.md`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/DATA_STATEMENT_CORE_DOSSIER.md)
 - **Provenance:** [`src/data/dicts/core-dossier/.source.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/dicts/core-dossier/.source.json)

@@ -3,8 +3,8 @@
  "schema": "data/schema/kosa-macrostructure.schema.json",
  "generatedBy": "scripts/lexico/m10_kosa_macrostructure_model.py",
  "generatedAt": "2026-09-24T02:33:30.564Z",
- "license": "CC-BY-SA-4.0",
- "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "license": "GPL-3.0",
+ "licenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
  "kosha": {
   "code": "ABCH",
   "title": "Abhidhānacintāmaṇi",
@@ -15,7 +15,7 @@
    "upstream": "sanskrit-lexicon/csl-orig",
    "path": "v02/abch/abch.txt",
    "revision": "f4c08c578b330e2379e38f54d3a541f1564b8eee",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "GPL-3.0"
   }
  },
  "macrostructureType": "onomasiological-versified",

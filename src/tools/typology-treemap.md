@@ -190,6 +190,6 @@ display(html`
 
 ---
 
-Source: CDSL mw.txt 2026-05-23. Static SVG: [treemap-en.svg](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/treemap-en.svg). CC-BY-SA-4.0.
+Source: CDSL mw.txt 2026-05-23. Static SVG: [treemap-en.svg](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/treemap-en.svg). CC-BY-NC-SA-3.0.
 
 _Dr. Mārcis Gasūns_

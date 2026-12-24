@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "status": "adjudication-sample",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "claim": "Stratified ~100-row sample of SKD iti-units (authority-terminal / separable / other-no-authority) for human citational-vs-grammatical adjudication.",
   "generatedBy": "npm run build-r2-kosa-fusion",
   "dict": "skd",

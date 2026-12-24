@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "dataset": "h7104_crossdict_defgen_eval",
   "goal": "H7104",
   "purpose": "Cross-dictionary sense-consistency test of frozen MW definition-generation arms without re-running generation.",
@@ -13,9 +13,9 @@
       "status": "frozen-kosha-H730/H2408; consumed read-only, not regenerated",
       "inputs": {
         "frozen_sample.tsv": "a259df13ac9ca3a778eb221a29c11f6505622c21278bff1d767ca84886aacffc",
-        "frozen_sample.meta.json": "cf635ee0b111985b06f5eba01a572522c6694e18b5573382e11ec1d435a8c7c9",
+        "frozen_sample.meta.json": "388a33140ae3d0b257bfd61748bb4991c924255ab58cf91b60b68fc6891f516f",
         "scores_per_item.tsv": "4e1b07b431398b2b891fcf78184fd53ab828ac5c2ecd47004d9fa3f2d0cb2d5f",
-        "scores_summary.json": "88d61c897e06c8feca6e390cb27d65ffb4ad0bd032b996f09a22738ef71d5fed",
+        "scores_summary.json": "51c5ad5df3e2b3552ee85e5e39f131288ac55c74ca5164b5efa58d583434d273",
         "generations/gen_A0_random_floor.jsonl": "975ce9d8b4f3dd3db99d4f2e3b042340fcbfd905496c0282e7b9dffa53c80c89",
         "generations/gen_A1_chat_ctx.jsonl": "53727db0a59e76067ac2d0c3f15cd1dacdc8e08e20034ec966af01df939c5866",
         "generations/gen_A2_chat_noctx.jsonl": "7d90c0620f866c0bdefb45457063a9b1d3719188be88f39cd733a83ebf5da75b",

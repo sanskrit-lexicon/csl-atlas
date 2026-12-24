@@ -32,7 +32,7 @@ The standard single-volume Sanskrit–English reference, edited by [Monier Monie
 | **Modal blocks/entry** | 6 (digital edition; 5 in print, sans F17 `<info>`) |
 | **`<ls>` citations total** | 311,932 |
 | **`<ls>` citations/record** | 1.09 |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/MWS](https://github.com/sanskrit-lexicon/MWS) |
 | **Source file** | [`csl-orig/v02/mw/mw.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/mw/mw.txt) (48.9 MB) |
 | **CDSL display** | [sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020](https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/index.php) |
@@ -160,7 +160,7 @@ Per-dict editorial choices documented in this chapter:
 - **Source file**: [`csl-orig/v02/mw/mw.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/mw/mw.txt) (commit at fetch time 2026-05-23)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py) (functions `classify_type`, `detect_blocks`)
 - **Cross-dict JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (renders all 9 atlas chapters; MW block matrix is embedded there)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/LICENSE) (data); CC-BY-SA-4.0 (this chapter)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/mw/mwheader.xml) (data); CC-BY-SA-4.0 (this chapter)
 
 ## See also (tools)
 
@@ -171,6 +171,6 @@ Per-dict editorial choices documented in this chapter:
 
 ---
 
-Source: CDSL `mw.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `mw.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

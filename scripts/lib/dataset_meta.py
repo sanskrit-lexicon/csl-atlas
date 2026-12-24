@@ -17,13 +17,55 @@ import json
 import os
 from datetime import datetime, timezone
 
-DATASET_LICENSE = "CC-BY-SA-4.0"
-DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
+# Cologne-derived data follows the dictionaries' own headers in csl-orig
+# (v02/<code>/<code>header.xml); see docs/DATASET_LICENCE_MATRIX.md.
+DATASET_LICENSE = "CC-BY-NC-SA-3.0"
+DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+OWN_LICENSE = "CC-BY-SA-4.0"
+OWN_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
+GPL_LICENSE = "GPL-3.0"
+GPL_LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+
+_OWN = (OWN_LICENSE, OWN_LICENSE_URL)
+_GPL = (GPL_LICENSE, GPL_LICENSE_URL)
+#: family (first directory under data/) -> (license, licenseUrl)
+FAMILY_LICENCES = {
+    "schema": ("CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"),
+    "dcs": _OWN,
+    "integrity": _OWN,
+    "megastructure": _OWN,
+    "pd": _OWN,
+    "stage4_portability": _OWN,
+    "stage4b_russian": _OWN,
+    "tei_dts": _OWN,  # open question: the source header forbids reproduction
+}
+#: single files whose source differs from their family's
+FILE_LICENCES = {
+    "parse-rules/abch.json": _GPL,
+    "parse-rules/armh.json": _GPL,
+    "lexico/kosa_model_abch_sample.json": _GPL,
+    "lexico/kosa_model_armh_sample.json": _GPL,
+    "lexico/kosa_model_amar_sample.json": _OWN,  # pending: matrix exception E4
+}
+
+
+def licence_for(rel_parts):
+    """(license, licenseUrl) for a path under data/, given as its parts."""
+    rel = "/".join(rel_parts)
+    if rel in FILE_LICENCES:
+        return FILE_LICENCES[rel]
+    family = rel_parts[0] if len(rel_parts) > 1 else "(root)"
+    return FAMILY_LICENCES.get(family, (DATASET_LICENSE, DATASET_LICENSE_URL))
 
 
 def license_fields():
     """The licence fields every dataset envelope carries, in canonical order."""
     return {"license": DATASET_LICENSE, "licenseUrl": DATASET_LICENSE_URL}
+
+
+def own_license_fields():
+    """For data without Cologne dictionary content."""
+    return {"license": OWN_LICENSE, "licenseUrl": OWN_LICENSE_URL}
 
 
 def generated_at_now():

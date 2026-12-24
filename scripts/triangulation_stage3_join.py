@@ -244,8 +244,8 @@ def main() -> int:
     out = {
         "created": datetime.date.today().isoformat(),
         "dataset": "triangulation_stage3/triangulation_metrics",
-        "license": "CC-BY-SA-4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC-BY-NC-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
         "generated_by": "scripts/triangulation_stage3_join.py",
         "handoff": "H7484",
         "protocol": grid["protocol"],

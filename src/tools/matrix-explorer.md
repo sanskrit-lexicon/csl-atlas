@@ -105,6 +105,6 @@ display(
 
 The static SVG version is in the [MWS docs-pass branch](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/heatmap-en.svg).
 
-Source: CDSL mw.txt 2026-05-23 · CC-BY-SA-4.0
+Source: CDSL mw.txt 2026-05-23 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

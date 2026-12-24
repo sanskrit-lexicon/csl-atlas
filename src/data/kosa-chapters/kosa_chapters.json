@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "generatedBy": "npm run build-kosa-chapters",
   "generatedAt": "2026-09-24T12:26:49.073Z",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "inputs": {
     "instances": {
       "AMAR": "data/lexico/kosa_model_amar_sample.json",
@@ -558,7 +558,7 @@
           "upstream": "sanskrit-lexicon/csl-orig",
           "path": "v02/abch/abch.txt",
           "revision": "f4c08c578b330e2379e38f54d3a541f1564b8eee",
-          "licence": "CC-BY-SA-4.0"
+          "licence": "GPL-3.0"
         }
       },
       "digitizationModel": "grouped",
@@ -971,7 +971,7 @@
           "upstream": "sanskrit-lexicon/csl-orig",
           "path": "v02/armh/armh.txt",
           "revision": "f4c08c578b330e2379e38f54d3a541f1564b8eee",
-          "licence": "CC-BY-SA-4.0"
+          "licence": "GPL-3.0"
         }
       },
       "digitizationModel": "exploded",

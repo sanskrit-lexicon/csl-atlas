@@ -33,7 +33,7 @@ title: WIL — Wilson Sanskrit-English Dictionary (1832)
 | **`<ls>` citations total** | **230** (essentially no apparatus) |
 | **`<ls>` citations/record** | 0.005 |
 | **`<ls>L.</ls>` hedges** | 0 (no systematic convention attested in print or digital record) |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/WIL](https://github.com/sanskrit-lexicon/WIL) |
 | **Source file** | [`csl-orig/v02/wil/wil.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/wil/wil.txt) |
 
@@ -119,7 +119,7 @@ Full lineage in [WIL/DICT_PROFILE.md](https://github.com/sanskrit-lexicon/WIL/bl
 - **Source file**: [`csl-orig/v02/wil/wil.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/wil/wil.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes WIL block matrix data)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/WIL/blob/main/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/wil/wilheader.xml)
 
 ## See also (tools)
 
@@ -129,6 +129,6 @@ Full lineage in [WIL/DICT_PROFILE.md](https://github.com/sanskrit-lexicon/WIL/bl
 
 ---
 
-Source: CDSL `wil.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `wil.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

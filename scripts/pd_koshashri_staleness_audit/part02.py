@@ -14,7 +14,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "scripts", "lib")))
-from dataset_meta import license_fields  # noqa: E402
+from dataset_meta import own_license_fields as license_fields  # noqa: E402
 
 from part01 import *  # noqa: F401,F403
 from part01 import (COVERAGE_HEADER, DATA, LEDGER, MARKUP_HEADER, ROOT,
