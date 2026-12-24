@@ -26,7 +26,8 @@ and `scripts/validate_dataset_licences.py` checks every data JSON file against i
    | Nothing | fri |
 
    The earlier version relied on the repository-wide `csl-orig/LICENSE` file, which said
-   CC BY-SA 4.0. That file was in `csl-orig` only from 18-06-2026 to 04-12-2026.
+   CC BY-SA 4.0. It said so only from 18-06-2026 to
+   04-12-2026; now it refers to the headers.
    ShareAlike still applies, now with the NonCommercial condition. Families that combine
    several dictionaries take CC BY-NC-SA 3.0, the strictest open licence among them.
 2. **`csl-guides` is CC BY-SA 4.0** (probed: `csl-guides/LICENSE`) — the abbreviations key
