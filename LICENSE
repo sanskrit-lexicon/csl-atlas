@@ -1,3 +1,16 @@
+This repository has two licences.
+
+1. Data derived from the Cologne dictionaries: Creative Commons
+   Attribution-NonCommercial-ShareAlike 3.0 Unported (CC-BY-NC-SA-3.0),
+   https://creativecommons.org/licenses/by-nc-sa/3.0/
+   This is the licence stated in the dictionaries' own header files in csl-orig
+   (v02/<code>/<code>header.xml). Each data file says which licence it has.
+   docs/DATASET_LICENCE_MATRIX.md lists the exceptions.
+
+2. Code, site text, and data without dictionary content: CC-BY-SA-4.0, below.
+
+---
+
 Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)
 
 This work is licensed under the Creative Commons Attribution-ShareAlike 4.0
@@ -13,11 +26,10 @@ Or send a letter to:
 Atlas of the Cologne Digital Sanskrit Lexicons (csl-atlas)
 Copyright (C) 2026 The CDSL contributors
 
-Source data: csl-orig (https://github.com/sanskrit-lexicon/csl-orig),
-itself licensed under CC-BY-SA-4.0 by the Cologne Digital Sanskrit Lexicon
-project at the University of Cologne.
+Source data: csl-orig (https://github.com/sanskrit-lexicon/csl-orig), Cologne
+Digital Sanskrit Lexicon project, University of Cologne. Licence: point 1 above.
 
-You are free to:
+Under CC-BY-SA-4.0 (point 2) you are free to:
   Share — copy and redistribute the material in any medium or format
   Adapt — remix, transform, and build upon the material for any purpose,
           even commercially.

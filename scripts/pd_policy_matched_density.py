@@ -51,7 +51,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "lib"))
-from dataset_meta import license_fields  # noqa: E402
+from dataset_meta import own_license_fields as license_fields  # noqa: E402
 import pd_family_rule as family_rule  # noqa: E402
 
 DATA = os.path.join(ROOT, "data", "pd")

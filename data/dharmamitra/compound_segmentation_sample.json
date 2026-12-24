@@ -11,7 +11,7 @@
   "quantization": "int8-dynamic (encoder+decoder Linear; lm_head fp32)"
  },
  "task": "segmentation (local prefix \"S \")",
- "license": "CC-BY-SA-4.0",
+ "license": "CC-BY-NC-SA-3.0",
  "note": "model prediction — review EVIDENCE only; is_compound := n_segments >= 2",
  "per_letter": 25,
  "n": 1637,

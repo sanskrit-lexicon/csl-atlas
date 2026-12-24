@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "dataset": "h7101_llm_candidate_prompts",
   "task": "classify-and-span a candidate correction with confidence and abstention",
   "selectedVariant": "P6",

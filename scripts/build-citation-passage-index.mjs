@@ -294,8 +294,8 @@ function writeIndex(index, cslOrig) {
   }
   const payload = {
     schemaVersion: SCHEMA_VERSION,
-    license: "CC-BY-SA-4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    license: "CC-BY-NC-SA-3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/3.0/",
     ownerRepo: "csl-atlas",
     generatedBy: GENERATED_BY,
     generatedAt: generatedAtForPayload(readJsonIfExists(INDEX_OUT, fs), {
@@ -376,8 +376,8 @@ function writeLinks(index, cslOrig) {
   const verifiedCount = items.filter((item) => item.verified).length;
   const payload = {
     schemaVersion: SCHEMA_VERSION,
-    license: "CC-BY-SA-4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    license: "CC-BY-NC-SA-3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-nc-sa/3.0/",
     ownerRepo: "csl-atlas",
     generatedBy: GENERATED_BY,
     generatedAt: generatedAtForPayload(readJsonIfExists(LINKS_OUT, fs), {

@@ -129,6 +129,6 @@ Where AMAR and ABCH digitizations are *grouped* (one record per verse, `<eid>` s
 
 ---
 
-Source: CDSL armh.txt via the kośa macrostructure model (H5328) · CC-BY-SA-4.0
+Source: CDSL armh.txt via the kośa macrostructure model (H5328) · GPL-3.0
 
 _Dr. Mārcis Gasūns_

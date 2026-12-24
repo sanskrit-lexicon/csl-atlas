@@ -99,7 +99,7 @@ def main():
         'source': 'local HF (pinned revision; import-once)',
         'inference': extra,
         'task': 'segmentation (local prefix "S ")',
-        'license': 'CC-BY-SA-4.0',
+        'license': 'CC-BY-NC-SA-3.0',
         'note': 'model prediction — review EVIDENCE only; is_compound := n_segments >= 2',
         'per_letter': args.per_letter,
         'n': len(out_rows),

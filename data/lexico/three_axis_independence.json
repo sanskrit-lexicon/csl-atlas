@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "status": "three-axis-independence-test",
   "hypothesis": "THREE-AXIS-INDEP",
   "claim": "Across the documented inheritance edges, the content, convention, and microstructure axes are mutually decorrelated (each is genuinely separate information), so dictionary descent must be reported as a vector rather than a scalar.",

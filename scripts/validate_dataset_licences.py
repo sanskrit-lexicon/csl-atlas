@@ -3,9 +3,9 @@
 """H5303 (G6) — every data JSON envelope must declare its licence.
 
 Per docs/DATASET_LICENCE_MATRIX.md: envelopes under ``data/`` must carry a
-top-level ``license`` (or ``licence``) string; ``data/schema/`` is the one
-clean family (CC BY 4.0), everything else inherits the repo-wide
-CC BY-SA 4.0. Fails (exit 1) on a missing key, a value that contradicts the
+top-level ``license`` (or ``licence``) string. Cologne-derived data follows
+the dictionary headers (CC BY-NC-SA 3.0); the exceptions are listed in
+``scripts/lib/dataset_meta.py``. Fails (exit 1) on a missing key, a value that contradicts the
 matrix, or a ``licenseUrl`` that does not match the license. ``*.source.json``
 provenance sidecars and non-envelope (top-level array) files are counted
 separately, not gated — an array cannot carry top-level keys.
@@ -26,20 +26,13 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from dataset_meta import licence_for  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 KEYS = ("license", "licence")
 
-#: family (first directory under data/) -> permitted (license, licenseUrl)
-FAMILY_LICENCES = {
-    "schema": ("CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"),
-}
-DEFAULT_LICENCE = ("CC-BY-SA-4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
-
-
-def expected_for(rel_parts):
-    family = rel_parts[0] if len(rel_parts) > 1 else "(root)"
-    return FAMILY_LICENCES.get(family, DEFAULT_LICENCE)
 
 
 def check_tree(data_dir=DATA):
@@ -72,7 +65,7 @@ def check_tree(data_dir=DATA):
             failures.append(f"{rel}: data envelope declares no licence key")
             continue
         declared += 1
-        want_license, want_url = expected_for(parts)
+        want_license, want_url = licence_for(parts)
         if license_value != want_license:
             failures.append(
                 f"{rel}: declares {license_value} but the matrix proposes {want_license}")
@@ -110,8 +103,8 @@ def _selftest() -> bool:
         tmp_path = Path(tmp)
         good = tmp_path / "with-key.json"
         bad = tmp_path / "without-key.json"
-        good.write_text(json.dumps({"schemaVersion": "1.0.0", "license": "CC-BY-SA-4.0",
-                                    "licenseUrl": DEFAULT_LICENCE[1], "note": "fixture"},
+        good.write_text(json.dumps({"schemaVersion": "1.0.0", "license": licence_for(("x.json",))[0],
+                                    "licenseUrl": licence_for(("x.json",))[1], "note": "fixture"},
                                    indent=2), encoding="utf-8")
         bad.write_text(json.dumps({"schemaVersion": "1.0.0", "note": "fixture"}, indent=2),
                        encoding="utf-8")

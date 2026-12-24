@@ -54,6 +54,10 @@ full corpus release.
   text under **CC BY-SA 4.0**; the csl-atlas [`LICENSE`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/LICENSE)
   and the citation-map `license` field both carry that identifier. The TEI
   `<fileDesc>` repeats it as `<licence target="…by-sa/4.0/">`.
+- **Open question (24-12-2026):** the header of this file, `v02/ap/apheader.xml`,
+  says the text may not be stored or reproduced. It grants no open licence, so
+  the CC BY-SA 4.0 label above has no support. A human should decide whether
+  the sample stays. See `docs/DATASET_LICENCE_MATRIX.md`, exception E8.
 - **Derived artifacts:** generated from the verbatim fixture, so they inherit
   the source licence and attribution. No rights-gated corpus was exported.
 - **Provenance chain:** `csl-orig/v02/ap/ap.txt` → (fixture) →

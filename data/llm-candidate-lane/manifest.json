@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "dataset": "h7101_llm_candidate_lane",
   "generatedAt": "2026-10-19T14:20:10.801Z",
   "samplePath": "data/llm-candidate-lane/sample-500.jsonl",
@@ -39,7 +39,7 @@
     "path": "data/llm-candidate-lane/prompts.json",
     "selected": "P6",
     "variants": 6,
-    "sha256": "e3287e41c6cad3397bd73fd6d8aa764101284b4ccb4cfb0c253d23ab9f3eba4a"
+    "sha256": "a091af3ae2f546f72d445739c8cec442059f7242e8ff99bb6aa40f0ad473ada7"
   },
   "outputs": {
     "ruleBaseline": {

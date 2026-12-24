@@ -33,7 +33,7 @@ title: PWK — Böhtlingk Kürzeres PW (1879–1889)
 | **`<ls>` citations total** | 86,750 |
 | **`<ls>` citations/record** | 0.51 (vs PWG 4.63 — 9× sparser) |
 | **`<ls>L.</ls>` hedges** | 0 (but typographic `*` prefix used as hedge — see §3) |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/PWK](https://github.com/sanskrit-lexicon/PWK) |
 | **Source file** | [`csl-orig/v02/pw/pw.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/pw/pw.txt) |
 
@@ -139,7 +139,7 @@ Full lineage in [PWK/DICT_PROFILE.md](https://github.com/sanskrit-lexicon/PWK/bl
 - **Source file**: [`csl-orig/v02/pw/pw.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/pw/pw.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes PWK/PW block matrix data)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/PWK/blob/main/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/pw/pwheader.xml)
 
 ## See also (tools)
 
@@ -149,6 +149,6 @@ Full lineage in [PWK/DICT_PROFILE.md](https://github.com/sanskrit-lexicon/PWK/bl
 
 ---
 
-Source: CDSL `pwk.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `pwk.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

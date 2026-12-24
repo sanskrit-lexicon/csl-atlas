@@ -160,7 +160,7 @@ status."
 
 Every generated dataset wears the envelope specified in
 [ARCHITECTURE.md](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/ARCHITECTURE.md):
-`schemaVersion`, `license` (SPDX `CC-BY-SA-4.0`) + `licenseUrl`, `generatedAt`,
+`schemaVersion`, `license` (SPDX `CC-BY-NC-SA-3.0`) + `licenseUrl`, `generatedAt`,
 `sourcePath`, `recordCount`, `assumptions[]`, `warnings[]`, then the payload
 (`items`/`rows`/`data`). In practice a tenth field rides along, absent from the
 spec but near-universal among the review-queue and research pipelines (36/59 builders,
@@ -756,7 +756,7 @@ GitHub write-API TLS false-successes (verify destructive remote ops against
 
 ## 15. Provenance and rights
 
-Generated datasets are stamped `CC-BY-SA-4.0` by the shared meta libraries; the site
+Generated datasets are stamped `CC-BY-NC-SA-3.0` by the shared meta libraries; the site
 publishes to GitHub Pages from `main`. Upstream dictionary text stays outside the repo
 (`../csl-orig/v02/`, never committed); DCS-derived and Dharmamitra-derived inputs are
 synced as gitignored site copies with `generatedBy` marking their foreign origin.

@@ -34,7 +34,7 @@ title: SKD — Śabdakalpadrumaḥ (1822–1858)
 | **`<ls>` tagged source citations** | **0** (citation via inline `iti <source>` prose) |
 | **Inline `iti` citations / record** | **1.70** (the operative apparatus) |
 | **Mean entry length** | 532 characters (~7× MW) |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/SKD](https://github.com/sanskrit-lexicon/SKD) |
 | **Source file** | [`csl-orig/v02/skd/skd.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/skd/skd.txt) |
 
@@ -118,7 +118,7 @@ PWG cites SKD as `<ls>ŚKDR.</ls>` 20,109 times — SKD's biggest impact on the 
 - **Source file**: [`csl-orig/v02/skd/skd.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/skd/skd.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py) (note: SKD output is the degenerate case — every column zero)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes SKD metadata; SKD does not use tagged `<ls>` citation blocks)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/SKD/blob/master/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/skd/skdheader.xml)
 
 ## See also (tools)
 
@@ -128,6 +128,6 @@ PWG cites SKD as `<ls>ŚKDR.</ls>` 20,109 times — SKD's biggest impact on the 
 
 ---
 
-Source: CDSL `skd.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `skd.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

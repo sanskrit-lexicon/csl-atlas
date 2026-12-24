@@ -23,8 +23,8 @@ const sumCounts = counts => Object.values(counts).reduce((a, b) => a + b, 0);
 
 test("envelope carries the shared provenance/schema block", () => {
   assert.equal(freq.schemaVersion, "1.0.0");
-  assert.equal(freq.license, "CC-BY-SA-4.0");
-  assert.equal(freq.licenseUrl, "https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(freq.license, "CC-BY-NC-SA-3.0");
+  assert.equal(freq.licenseUrl, "https://creativecommons.org/licenses/by-nc-sa/3.0/");
   assert.equal(freq.generatedBy, "scripts/obs/ls_abbreviation_frequency.py");
   assert.equal(freq.sourceRoot, registers.sourceRoot);
   assert.match(freq.generatedAt, /^\d{4}-\d{2}-\d{2}T/);

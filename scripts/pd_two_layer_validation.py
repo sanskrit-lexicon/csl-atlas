@@ -42,7 +42,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts", "lib"))
 
 import pd_family_rule as family_rule  # noqa: E402
 import quotation_units  # noqa: E402
-from dataset_meta import license_fields  # noqa: E402
+from dataset_meta import own_license_fields as license_fields  # noqa: E402
 from pd_quotation_units import citation_tail  # noqa: E402
 
 LEDGER = os.path.join(ROOT, "data", "pd", "pd_publication_ledger.tsv")

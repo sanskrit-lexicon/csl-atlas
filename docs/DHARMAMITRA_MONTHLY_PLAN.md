@@ -175,7 +175,7 @@ StarDict/GoldenDict format, learning from
 > **gitignored** — ship it as a CI/release artifact, not a committed blob. Verified by a
 > structural self-check (StarDict collation order, exact `idxfilesize`, offsets cover `.dict`)
 > **and** a round-trip read (`gaja` → "m. an elephant, ṢaḍvBr. v, 3; Mn. &c."). Disclaimer +
-> CC-BY-SA-4.0 in the `.ifo` and a `README.txt`. Remainders: ASCII/HK search forms via a `.syn`
+> CC-BY-NC-SA-3.0 in the `.ifo` and a `README.txt`. Remainders: ASCII/HK search forms via a `.syn`
 > file; richer markup rendering; a CI job + download page; extend to other CDSL dictionaries.
 
 **Tasks**
@@ -183,7 +183,7 @@ StarDict/GoldenDict format, learning from
   and writes `.ifo/.idx/.dict` (or a `pyglossary`-driven build).
 - Ship with an explicit *"generated, verify before scholarly use"* disclaimer, matching the
   atlas [evidence-labels](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/EVIDENCE_LABELS.md) discipline.
-- CI artifact + a download page; CC-BY-SA-4.0 attribution to CDSL.
+- CI artifact + a download page; CC-BY-NC-SA-3.0 attribution to CDSL.
 
 **Deliverables:** a reproducible StarDict build for ≥1 dictionary (MW first) as a release
 artifact. **DoD:** the file opens in GoldenDict with correct headwords/senses; build is in CI.

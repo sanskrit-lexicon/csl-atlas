@@ -38,7 +38,7 @@ transcript, or hash-of-record for uncommitted bodies).
 
 ## Licence envelope
 
-`stage4_gate_census.json` carries `license: CC-BY-SA-4.0` (repo-wide value,
+`stage4_gate_census.json` carries `license: CC-BY-SA-4.0` (the value for data without dictionary text,
 [H5303](https://github.com/gasyoun/Uprava/blob/main/handoffs/H5303-OxAlpha_csl-atlas_dataset-licence-field-backfill-validator_23.09.26.md)
 gate). Evidence transcripts are factual captures of public web interfaces
 (interface labels, counts); `copied_from` provenance is inside each file.

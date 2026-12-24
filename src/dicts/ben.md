@@ -33,7 +33,7 @@ title: BEN — Benfey 1866
 | **`<ls>` citations total** | 14,708 |
 | **`<ls>` citations/record** | 2.84 |
 | **Typographic markers (preface)** | `*` (fictitious forms) · `†` (no authoritative references) · `§` (compound position) |
-| **License** | CC-BY-SA-4.0 |
+| **License** | CC-BY-NC-SA-3.0 |
 | **Repo** | [sanskrit-lexicon/BEN](https://github.com/sanskrit-lexicon/BEN) |
 | **Source file** | [`csl-orig/v02/ben/ben.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/ben/ben.txt) |
 
@@ -137,7 +137,7 @@ BEN occupies the **IE-comparative-philology position** in the European-Sanskrit-
 - **Source file**: [`csl-orig/v02/ben/ben.txt`](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/ben/ben.txt)
 - **Block-detector script**: [`figures/scripts/export_data.py`](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/scripts/export_data.py)
 - **Cross-dict aggregate JSON**: [`src/data/cross-dict.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/src/data/cross-dict.json) (includes BEN block matrix data)
-- **License**: [CC-BY-SA-4.0](https://github.com/sanskrit-lexicon/BEN/blob/main/LICENSE)
+- **License**: [CC-BY-NC-SA-3.0](https://github.com/sanskrit-lexicon/csl-orig/blob/main/v02/ben/benheader.xml)
 
 ## See also (tools)
 
@@ -147,6 +147,6 @@ BEN occupies the **IE-comparative-philology position** in the European-Sanskrit-
 
 ---
 
-Source: CDSL `ben.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-SA-4.0
+Source: CDSL `ben.txt` 2026-05-23 · MWS docs-pass commit reflects audit pipeline as of 2026-05-27 · CC-BY-NC-SA-3.0
 
 _Dr. Mārcis Gasūns_

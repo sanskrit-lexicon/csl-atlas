@@ -18,7 +18,7 @@ describes the dataset, not the whole atlas.
 | Frozen data revision | [`12bd3d1`](https://github.com/sanskrit-lexicon/csl-atlas/commit/12bd3d1c7e698d9c508267ceac4ac2b834db1f88) |
 | Provenance | [`src/data/dicts/core-dossier/.source.json`](../src/data/dicts/core-dossier/.source.json) |
 | Profile | [`docs/ONTOLEX_PROFILE_CORE_DOSSIER.md`](ONTOLEX_PROFILE_CORE_DOSSIER.md) |
-| Licence | CC BY-SA 4.0 |
+| Licence | CC BY-NC-SA 3.0 (deposit v0.20.0: CC BY-SA 4.0) |
 
 ## Motivation and intended audience
 
@@ -74,8 +74,10 @@ filter.
 
 ## Licence and attribution
 
-The dataset is **CC BY-SA 4.0**, inherited from `csl-orig` and matching the
-repository `LICENSE`, `CITATION.cff`, and `.zenodo.json`. Reuse requires
+The dataset is **CC BY-NC-SA 3.0**, the licence stated in the header files of its
+seven source dictionaries in `csl-orig`. Commercial use is not allowed. The
+published v0.20.0 deposit still says CC BY-SA 4.0; that label was wrong and was
+corrected here on 24-12-2026. Reuse requires
 attribution to the Cologne Digital Sanskrit Dictionaries project and to
 csl-atlas, and derivative datasets must carry the same licence. The sidecar
 declares the licence and URL explicitly.

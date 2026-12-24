@@ -358,8 +358,8 @@ def main() -> int:
     metrics = {
         "dataset": "mw_vs_pw/mw_missing_entries_scan",
         "created": "2026-10-31",
-        "license": "CC-BY-SA-4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC-BY-NC-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
         "handoff": "H7513",
         "question": "csl-corrections #119 / Telegram #502926 (KnbRao 14-09-2026)",
         "definitions": {
@@ -433,8 +433,8 @@ def main() -> int:
     pins = {
         "created": "2026-10-31",
         "dataset": "mw_vs_pw/substrate_pins",
-        "license": "CC-BY-SA-4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC-BY-NC-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
         "note": "machine texts live off-git in csl-orig (never committed); "
                 "pwg.txt is pinned to the H7463 Stage-1 substrate sha",
         "mw_txt": {"path": str((v02 / MW_REL)), "bytes": (v02 / MW_REL).stat().st_size,

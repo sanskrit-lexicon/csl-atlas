@@ -22,7 +22,7 @@ it must not invent.
 | csl-orig revision | `f4c08c578b330e2379e38f54d3a541f1564b8eee` |
 | Builder | `npm run build-dict-comparison` (`scripts/build-dictionary-comparison.mjs`) |
 | Provenance sidecar | [`src/data/dicts/core-dossier/.source.json`](../src/data/dicts/core-dossier/.source.json) |
-| Licence | CC BY-SA 4.0, inherited from `csl-orig` |
+| Licence | CC BY-NC-SA 3.0, from the dictionary headers in `csl-orig` |
 | Release | [`v0.20.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.20.0), version DOI [`10.5281/zenodo.23536487`](https://doi.org/10.5281/zenodo.23536487) |
 
 The dataset is a **coverage dossier**: it records which of seven dictionaries
@@ -61,7 +61,7 @@ not define classes or properties in it.
 |---|---|---|---|---|---|
 | `manifest.schemaVersion` | payload schema | `dct:conformsTo` | 1 | yes | object is the profile URI below |
 | `manifest.scope` | `coreDossier` | `dct:type` | 0..1 | no | literal, not a controlled vocabulary |
-| `manifest.license` | licence id | `dct:license` | 1 | yes | CC BY-SA 4.0 |
+| `manifest.license` | licence id | `dct:license` | 1 | yes | CC BY-NC-SA 3.0 |
 | `manifest.licenseUrl` | licence URI | `dct:license` | 1 | yes | same value as above |
 | `manifest.generatedAt` | build time | `prov:generatedAtTime` | 1 | yes | `xsd:dateTime` |
 | `manifest.generatedBy` | build command | `prov:wasGeneratedBy` | 1 | yes | activity label `npm run build-dict-comparison` |

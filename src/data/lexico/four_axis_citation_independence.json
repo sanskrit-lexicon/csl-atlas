@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "status": "four-axis-citation-independence-test",
   "hypothesis": "CITE-4AXIS",
   "claim": "Dictionary-pair citation-profile similarity (cosine over per-dict normalised citation vectors) is statistically separable from the content, convention, and microstructure axes on the documented L0 edges — a fourth axis of descent.",

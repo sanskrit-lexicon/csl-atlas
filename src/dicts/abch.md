@@ -138,6 +138,6 @@ display(Inputs.table(packet.comparison.rows, {rows: packet.comparison.rows.lengt
 
 ---
 
-Source: CDSL abch.txt via the kośa macrostructure model (H5328) · CC-BY-SA-4.0
+Source: CDSL abch.txt via the kośa macrostructure model (H5328) · GPL-3.0
 
 _Dr. Mārcis Gasūns_

@@ -1,37 +1,45 @@
 # Per-dataset licence matrix — what licence each `data/` family may carry, and why
 
-_Created: 24-09-2026 · Last updated: 19-10-2026_
+_Created: 24-09-2026 · Last updated: 24-12-2026_
 
-**This is a proposal, not an applied change.** No data file, sidecar, `LICENSE`,
-`CITATION.cff` or `.zenodo.json` is edited by the pass that produced this document
-([H5302](https://github.com/gasyoun/Uprava/blob/main/handoffs/H5302-Opus_csl-atlas_dataset-licence-matrix-per-source_23.09.26.md)).
-Every row states the upstream sources of one data family, the rights basis those sources
-impose, the licence proposed for the derived files, and an exception flag. Applying any row
-— writing a licence key into a data file, changing `LICENSE`, or minting a DOI — is separate
-work that a human should authorise.
+**Applied on 24-12-2026.** Data derived from the Cologne dictionaries follows the licence in
+each dictionary's own header file. Before that date this document said CC BY-SA 4.0 for
+almost every family. That was wrong, for the reason in the next section. The first version
+came from [H5302](https://github.com/gasyoun/Uprava/blob/main/handoffs/H5302-Opus_csl-atlas_dataset-licence-matrix-per-source_23.09.26.md).
+The machine-readable form of the table is `licence_for()` in
+[`scripts/lib/dataset_meta.py`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/scripts/lib/dataset_meta.py),
+and `scripts/validate_dataset_licences.py` checks every data JSON file against it.
 
 ## The governing constraint, measured first
 
-The repo's own [`LICENSE`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/LICENSE),
-[`CITATION.cff`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/CITATION.cff) and
-[`.zenodo.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/.zenodo.json) all say
-**CC-BY-SA-4.0**, and that is the only defensible whole-repo value:
+1. **The dictionaries state their own licences.** Every dictionary in `csl-orig` has a file
+   `v02/<code>/<code>header.xml` with an availability statement. Read on 24-12-2026 at
+   `csl-orig` revision `6fc1ae9`:
 
-1. **`csl-orig` is CC BY-SA 4.0** — probed 24-09-2026 in the local clone
-   (`csl-orig/LICENSE`, "Attribution-ShareAlike 4.0 International"), confirming what this
-   repo's own `LICENSE` preamble already asserts. Every dictionary-derived family here is an
-   *adaptation* of that text (counts, fingerprints, concordances extracted from `v02/*.txt`),
-   so **ShareAlike propagates**: CC BY 4.0 is *not* available for any family that reads
-   `csl-orig`.
+   | Header says | Dictionaries |
+   |---|---|
+   | CC BY-NC-SA 3.0 | acc, ae, ap90, ben, bhs, bop, bor, bur, cae, ccs, gra, gst, ieg, inm, krm, mci, md, mw, mw72, mwe, pe, pgn, pui, pw, pwg, sch, shs, skd, snp, stc, vcp, vei, wil, yat |
+   | CC BY-NC-SA 3.0 and also CC BY 4.0 | lan |
+   | CC BY 4.0 | pwkvn |
+   | GNU GPL v3.0 | abch, acph, acsj, armh, lrv, nmmb, nybj |
+   | No open licence: the publisher forbids storing or reproducing the text | ap (Apte 1957–59) |
+   | Nothing | fri |
+
+   The earlier version relied on the repository-wide `csl-orig/LICENSE` file, which said
+   CC BY-SA 4.0. That file was in `csl-orig` only from 18-06-2026 to 04-12-2026.
+   ShareAlike still applies, now with the NonCommercial condition. Families that combine
+   several dictionaries take CC BY-NC-SA 3.0, the strictest open licence among them.
 2. **`csl-guides` is CC BY-SA 4.0** (probed: `csl-guides/LICENSE`) — the abbreviations key
    behind [`data/citations/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/citations).
 3. **DCS is CC BY-SA 4.0** (probed: `DCS/LICENSE`, "Creative Commons Attribution-ShareAlike
    4.0 International") — not the bare "CC BY" one atlas file records (see defect D1).
 
-So the mission's hoped-for shape — "CC BY 4.0 where clean" — resolves to **CC BY 4.0 is
-clean for exactly two families**, both of which contain no adapted dictionary text: the JSON
-schemas and the pure edition-metadata inventory. Everything else is CC BY-SA 4.0 by
-inheritance, and four families carry an exception on top of that.
+CC BY 4.0 is available only for the JSON schemas and the plain edition list, which hold no
+dictionary text. Data with no dictionary content (DCS counts, descriptions of printed
+books, our own checks) stays CC BY-SA 4.0. Everything else is CC BY-NC-SA 3.0.
+
+Zenodo deposits published before 24-12-2026 say CC BY-SA 4.0. They are not rewritten here;
+`.zenodo.json` and `CITATION.cff` carry CC-BY-NC-SA-3.0 for the next one.
 
 **Zenodo posture** ([SanskritLexicography `CONTRADICTIONS.md` §17](https://github.com/gasyoun/SanskritLexicography/blob/master/CONTRADICTIONS.md),
 ruled by MG 07-09-2026 via [H3961](https://github.com/gasyoun/Uprava/blob/main/handoffs/H3961-Sonnet_SanskritLexicography_zenodo-governance-match-live-archival_02.09.26.md)):
@@ -60,9 +68,7 @@ Applied state (post-[H5303](https://github.com/gasyoun/Uprava/blob/main/handoffs
   column below; envelopes that land on main after a branch is cut are
   stamped through their own generator (H5303 close-out, 27-10-2026:
   `pd_dcs_residue_status_queue.py` from H7298 re-stamped the same way)
-  `CC-BY-SA-4.0` everywhere, except the 5 files of
-  [`data/schema/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/schema)
-  at the row-12 value `CC-BY-4.0`; `data/etymology-oracle.json` already declared
+  the value of their family in the table below (relabelled 24-12-2026); `data/etymology-oracle.json` already declared
   at mint time.
 - **0** undeclared. The mint-time figure (18 of 172, 21-09-2026) and the
   H5302 figure (21 of 130, 24-09-2026) counted the sidecars differently; the
@@ -70,33 +76,33 @@ Applied state (post-[H5303](https://github.com/gasyoun/Uprava/blob/main/handoffs
   CSV/TSV/Newick files do not carry a licence statement (57 further files);
   families added after this matrix (`compound-depth`, `dharmamitra`, `eval`,
   `llm-candidate-lane`, `manifest`, `review`, `abbrev` parts) carry the
-  repo-default row-14 value `CC-BY-SA-4.0`.
+  default `CC-BY-NC-SA-3.0`. `stage4_portability` and `stage4b_russian` hold no Cologne
+  text and stay CC-BY-SA-4.0.
 
-The gap is a *metadata* gap, not a rights gap: the repo `LICENSE` covers the tree. What is
-missing is the per-file self-description a consumer of one downloaded JSON needs.
+CSV, TSV and Newick files follow the licence of their family.
 
 ## The matrix
 
-Rights basis = what the upstream permits, as probed. Proposed licence = the value a row's
-files should declare. Flag: 🟢 clean · 🟠 condition attached · 🔴 unresolved conflict.
+Rights basis = what the upstream permits, as probed. Licence = the value a row's
+files declare. Flag: 🟢 clean · 🟠 condition attached · 🔴 unresolved conflict.
 
-| # | Family | What it is | Upstream sources | Rights basis inherited | Proposed licence | Flag |
+| # | Family | What it is | Upstream sources | Rights basis inherited | Licence | Flag |
 |---|---|---|---|---|---|---|
-| 1 | [`data/citations/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/citations) | `<ls>` cross-dictionary citation-frequency graph (edges, nodes, unresolved, filtered) | `csl-orig` v02 `*.txt`; `csl-guides` abbreviations key (both revisions pinned in [`ls_citation_graph.source.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/citations/ls_citation_graph.source.json)) | CC BY-SA 4.0 ×2 — adaptation, ShareAlike | **CC BY-SA 4.0** | 🟢 |
+| 1 | [`data/citations/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/citations) | `<ls>` cross-dictionary citation-frequency graph (edges, nodes, unresolved, filtered) | `csl-orig` v02 `*.txt`; `csl-guides` abbreviations key (both revisions pinned in [`ls_citation_graph.source.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/citations/ls_citation_graph.source.json)) | CC BY-NC-SA 3.0 (dictionaries), CC BY-SA 4.0 (`csl-guides`) — adaptation, ShareAlike | **CC BY-NC-SA 3.0** | 🟢 |
 | 2 | [`data/dcs/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/dcs) | DCS lemma frequency-band summary (83,239 lemmas) | DCS 2021 snapshot (Oliver Hellwig), via `VisualDCS` | CC BY-SA 4.0 (probed `DCS/LICENSE`) | **CC BY-SA 4.0** | 🟠 D1 |
-| 3 | [`data/forensic/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/forensic) | MW-vs-Petersburg descent evidence: citation inventories, concordances, order/omission tests, A50 ledger | `csl-orig`; GRETIL BORI Mahābhārata (via the [`SamudraManthanam`](https://github.com/gasyoun/SamudraManthanam) mirror); Kinjawadekar Harivaṃśa e-text (Chitrashala 1936, volunteer transcription); Cologne `boesp2` *Indische Sprüche* digitization; Argos offline MT for the F6 gloss lane | CC BY-SA 4.0 for the dictionary layer; e-text layers measured-not-redistributed | **CC BY-SA 4.0** | 🟠 E1, E2 |
-| 4 | [`data/integrity/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/integrity) | `csl_atlas_review.pin.json` — SHA-256 pin over the review-report store | This repo only (hashes of own artifacts) | Own work | **CC BY-SA 4.0** (repo default) | 🟢 |
-| 5 | [`data/L0/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/L0) | Convention/typology layer: fingerprints, distances, trees, GQD validation, Patel-annotation scaffold and assignments | `csl-orig`; the label taxonomy of Patel 2016 (see [`docs/L0_PATEL_ANNOTATION.md`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/L0_PATEL_ANNOTATION.md)); our own annotation decisions | CC BY-SA 4.0; taxonomy labels are scholarly categories, not copied text | **CC BY-SA 4.0** | 🟠 E3 |
-| 6 | [`data/lexico/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/lexico) | Microstructure + kośa layer: profiles, xref lineage, semantic fields, R2 sense data, kośa macrostructure model | `csl-orig`; **AMAR** (Amarakośa `amar.txt`, mirrored locally) | CC BY-SA 4.0 for `csl-orig`; **AMAR's own licence is contradictory across four surfaces** | **CC BY-SA 4.0** *pending E4* | 🔴 E4 |
+| 3 | [`data/forensic/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/forensic) | MW-vs-Petersburg descent evidence: citation inventories, concordances, order/omission tests, A50 ledger | `csl-orig`; GRETIL BORI Mahābhārata (via the [`SamudraManthanam`](https://github.com/gasyoun/SamudraManthanam) mirror); Kinjawadekar Harivaṃśa e-text (Chitrashala 1936, volunteer transcription); Cologne `boesp2` *Indische Sprüche* digitization; Argos offline MT for the F6 gloss lane | CC BY-NC-SA 3.0 for the dictionary layer; e-text layers measured-not-redistributed | **CC BY-NC-SA 3.0** | 🟠 E1, E2 |
+| 4 | [`data/integrity/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/integrity) | `csl_atlas_review.pin.json` — SHA-256 pin over the review-report store | This repo only (hashes of own artifacts) | Own work | **CC BY-SA 4.0** | 🟢 |
+| 5 | [`data/L0/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/L0) | Convention/typology layer: fingerprints, distances, trees, GQD validation, Patel-annotation scaffold and assignments | `csl-orig`; the label taxonomy of Patel 2016 (see [`docs/L0_PATEL_ANNOTATION.md`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/L0_PATEL_ANNOTATION.md)); our own annotation decisions | CC BY-NC-SA 3.0; taxonomy labels are scholarly categories, not copied text | **CC BY-NC-SA 3.0** | 🟠 E3 |
+| 6 | [`data/lexico/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/lexico) | Microstructure + kośa layer: profiles, xref lineage, semantic fields, R2 sense data, kośa macrostructure model | `csl-orig`; **AMAR** (Amarakośa `amar.txt`, mirrored locally) | CC BY-NC-SA 3.0 for `csl-orig`; **AMAR's own licence is contradictory across four surfaces** | **CC BY-NC-SA 3.0** ; `abch` and `armh` samples GPL-3.0; `amar` sample CC BY-SA 4.0 *pending E4* | 🔴 E4 |
 | 7 | [`data/megastructure/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/megastructure) | Per-dictionary edition/imprint metadata + scan-page inventory (`mw.json`, `skd.json`, `scan_inventory.tsv`) | Title-page OCR of Cologne scan sets; bibliographic facts | Facts + short captions; no scan image is redistributed (filenames only) | **CC BY-SA 4.0** | 🟠 E5 |
-| 8 | [`data/metalex/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/metalex) | L8 entry-level scan-link census (which entries resolve to a scan page) | `csl-orig` entry structure + Cologne scan directory listings | CC BY-SA 4.0; link/filename census only | **CC BY-SA 4.0** | 🟠 E5 |
-| 9 | [`data/obs/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/obs) | Citation registers, headword collapse/multiplicity, siglum-family candidates | `csl-orig` v02 | CC BY-SA 4.0 — adaptation | **CC BY-SA 4.0** (already declared in 3 files) | 🟢 |
-| 10 | [`data/parse-rules/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/parse-rules) | Per-dictionary MUDIDI Pass-1 parse-rules (field inventory, abbreviations, entry structure) for 12 dictionaries | `csl-orig` v02 `*.txt`; the *object shape* of the [MUDIDI](https://github.com/DavidSamuell/MUDIDI) benchmark; MDF mapping table from [`csl-standards`](https://github.com/sanskrit-lexicon/csl-standards) | CC BY-SA 4.0 for the extracted content; the borrowed shape is a schema, not data | **CC BY-SA 4.0** | 🟠 E6 |
+| 8 | [`data/metalex/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/metalex) | L8 entry-level scan-link census (which entries resolve to a scan page) | `csl-orig` entry structure + Cologne scan directory listings | CC BY-NC-SA 3.0; link/filename census only | **CC BY-NC-SA 3.0** | 🟠 E5 |
+| 9 | [`data/obs/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/obs) | Citation registers, headword collapse/multiplicity, siglum-family candidates | `csl-orig` v02 | CC BY-NC-SA 3.0 — adaptation | **CC BY-NC-SA 3.0** | 🟢 |
+| 10 | [`data/parse-rules/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/parse-rules) | Per-dictionary MUDIDI Pass-1 parse-rules (field inventory, abbreviations, entry structure) for 12 dictionaries | `csl-orig` v02 `*.txt`; the *object shape* of the [MUDIDI](https://github.com/DavidSamuell/MUDIDI) benchmark; MDF mapping table from [`csl-standards`](https://github.com/sanskrit-lexicon/csl-standards) | CC BY-NC-SA 3.0 for the extracted content; the borrowed shape is a schema, not data | **CC BY-NC-SA 3.0**; `abch` and `armh` GPL-3.0; `ap` see E8 | 🟠 E6 |
 | 11 | [`data/pd/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/pd) | PD × DCS corpus-coverage: siglum inventories, crosswalk, metrics | **Poona Dictionary `pd.txt`** (read from a local `external_src` path, never committed here); DCS 2021/2026 inventories | DCS CC BY-SA 4.0; **PD upstream rights unverified** | **CC BY-SA 4.0** *for the derived measurements* | 🔴 E7 |
 | 12 | [`data/schema/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/schema) | JSON Schemas (`kosa-macrostructure`, `megastructure-component`, `review-report`) | Own work — no dictionary content | None inherited | **CC BY 4.0** (or CC0) — the one genuinely clean family | 🟢 |
-| 13 | [`data/snapshots/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/snapshots) | Frozen `headwords.json` at 2026-05-07 (reproducibility baseline) | `csl-orig` v02 (counts per dictionary) | CC BY-SA 4.0 — adaptation | **CC BY-SA 4.0** | 🟢 |
-| 14 | `data/` root files | [`dictionary_inventory.csv`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/dictionary_inventory.csv), [`dictionary-coverage.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/dictionary-coverage.json), [`headwords.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/headwords.json), [`etymology-oracle.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/etymology-oracle.json), `sanhw1_*` cladistics | `csl-orig` v02 + its `etymology_stats`; `csl-observatory` snapshot `sanhw1.txt`; bibliographic facts for the inventory | CC BY-SA 4.0 for everything derived from dictionary text | **CC BY-SA 4.0**, except `dictionary_inventory.csv` → **CC BY 4.0** (bibliographic facts only) | 🟢 |
-| 15 | [`src/data/dicts/core-dossier/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/src/data/dicts/core-dossier) | Released core dossier: 28,524 lemmas × 7 dictionary coverage tuples + first source lines (dataset 1.0.0, repo release v0.20.0, DOI 10.5281/zenodo.23536487) | `csl-orig` v02 `*.txt` revision `f4c08c5` (pinned in `.source.json`) | CC BY-SA 4.0 — adaptation, ShareAlike | **CC BY-SA 4.0** (declared in `.source.json`) | 🟢 |
+| 13 | [`data/snapshots/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/snapshots) | Frozen `headwords.json` at 2026-05-07 (reproducibility baseline) | `csl-orig` v02 (counts per dictionary) | CC BY-NC-SA 3.0 — adaptation | **CC BY-NC-SA 3.0** | 🟢 |
+| 14 | `data/` root files | [`dictionary_inventory.csv`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/dictionary_inventory.csv), [`dictionary-coverage.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/dictionary-coverage.json), [`headwords.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/headwords.json), [`etymology-oracle.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/etymology-oracle.json), `sanhw1_*` cladistics | `csl-orig` v02 + its `etymology_stats`; `csl-observatory` snapshot `sanhw1.txt`; bibliographic facts for the inventory | CC BY-NC-SA 3.0 for everything derived from dictionary text | **CC BY-NC-SA 3.0**, except `dictionary_inventory.csv` → **CC BY 4.0** (bibliographic facts only) | 🟢 |
+| 15 | [`src/data/dicts/core-dossier/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/src/data/dicts/core-dossier) | Released core dossier: 28,524 lemmas × 7 dictionary coverage tuples + first source lines (dataset 1.0.0, repo release v0.20.0, DOI 10.5281/zenodo.23536487) | `csl-orig` v02 `*.txt` revision `f4c08c5` (pinned in `.source.json`) | CC BY-NC-SA 3.0 — adaptation, ShareAlike | **CC BY-NC-SA 3.0** (declared in `.source.json`; the v0.20.0 deposit says CC BY-SA 4.0) | 🟢 |
 
 Every family under `data/` is covered: 13 directories plus the root file group.
 Row 15 covers the released `src/data/dicts/core-dossier/` payload, which sits
@@ -128,9 +134,8 @@ and in [`docs/EMBEDDING_RETRIEVAL_LANE_PLAN.md`](https://github.com/sanskrit-lex
 Whatever E4 resolves to, those three surfaces are part of the fix.
 
 Why it matters here: `kosa_model_measures.json` and `kosa_model_amar_sample.json` declare
-themselves `CC-BY-SA-4.0` while recording a **GPL** source. GPL and CC BY-SA 4.0 are both
-copyleft but not mutually compatible in that direction — you cannot relicense GPL material
-as CC BY-SA. If the GPL reading is the true one, the AMAR-derived rows in family 6 are
+themselves Creative Commons data while recording a **GPL** source. You cannot relicense GPL
+material under a Creative Commons licence. If the GPL reading is the true one, the AMAR-derived rows in family 6 are
 mislabelled today.
 
 Mitigating fact, not a resolution: what the atlas extracts from `amar.txt` is *structural
@@ -141,8 +146,40 @@ be written down rather than assumed.
 
 **What a human should decide:** ask the AMAR maintainers which file is authoritative (the
 GPLv2 `LICENSE` blob or the CC-BY-SA-4.0 README/CITATION), then either correct the atlas
-sidecar to the ruled value or carve the AMAR-derived measures out of the CC-BY-SA-4.0
+sidecar to the ruled value or carve the AMAR-derived measures out of the Creative Commons
 declaration. Until then family 6's proposed licence is *pending*, not settled.
+
+### 🔴 E8 — the Apte 1957–59 header forbids reproduction
+
+`v02/ap/apheader.xml` says: "No part of this publication may be stored, transmitted,
+retransmitted, lent, or reproduced in any form or medium without the permission of Prasad
+Prakashan." It grants no open licence. This repo publishes three kinds of data from `ap.txt`:
+
+1. [`data/tei_dts/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/tei_dts) holds
+   the text of nine entries from page 1. Its files still say CC BY-SA 4.0, which the header does not support.
+2. [`data/parse-rules/ap.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/parse-rules/ap.json)
+   holds tag counts and abbreviations.
+3. Comparison tables that include `ap` headwords and counts.
+
+**What a human should decide:** whether the nine-entry sample stays, moves to a dictionary with
+an open licence (AP90, for example), or is removed.
+
+### 🟠 E9 — DCS data joined with Cologne data
+
+Some families join DCS data (CC BY-SA 4.0) with Cologne data (CC BY-NC-SA 3.0): `pwg_dcs`,
+`triangulation_stage3`, the learner index and the ghost-stock list. The two licences do not
+allow one common licence for a combined adaptation. These files declare the stricter one.
+
+### 🟠 E10 — hashes in finished run records
+
+The relabelling changed only licence lines, but it changed the files' SHA-256. Pins that a test
+or builder checks were updated. Finished records keep the hash of the file they really read:
+
+| File | SHA-256 in the record | SHA-256 since 24-12-2026 |
+|---|---|---|
+| `src/data/citations/citation_canon.json` (read by the A50 ledger, F12) | `3e8da588161c1b420fd3a0757bc2e26d6ff0177528a49690a9ac575018c4e77d` | `320e9d140f1dacb38d217b5cfff1d598acbf3c7ee15bbd8907d7e71d465adf0a` |
+| `data/lexico/h4_semantic_field_review_packet.json` (source of the blind packet) | `fadda7b52a9f766905ed5260597af753a0c2b1d4f757636f817446757c8c7583` | `5ac9d177dfb5797dafab09d52f1befcb46766a57f73f500f73b1c3b8fc68fdd9` |
+| `data/review/pool_blind/h4_semantic_field_89rows_blind_2026-11-18.json` (read by the second annotator) | `450e70b6d92a82bfb90c1f4e546e7d9088ce8b353ed54ecd94ac23c5a25dcd55` | `2ebb299ed53d64a91201b971c0847f94869dd267c15785b6b27e0004e4d2b773` |
 
 ### 🔴 E7 — the Poona Dictionary source has no verified rights statement
 
@@ -174,7 +211,7 @@ is 15,364 rows of **numbers only, no verse text — explicitly for rights reason
 ([census §"Rights"](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/forensic/HARIVAMSA_CITATION_RESOLUTION_CENSUS.md)).
 The same holds for the GRETIL BORI Mahābhārata lane (offsets, presence flags, resolution
 verdicts) and for `boesp2` (verdict rows, not *Sprüche* text). **The condition on family 3's
-CC BY-SA 4.0 is therefore behavioural, not legal: it holds only while no future forensic
+licence is therefore behavioural, not legal: it holds only while no future forensic
 script commits verse text.** Any new `data/forensic/` artifact that would carry source
 verses needs a rights check before it lands.
 
@@ -182,7 +219,7 @@ verses needs a rights check before it lands.
 
 [`f6_gloss_translation.csv`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/forensic/f6_gloss_translation.csv)
 holds PWG German glosses translated offline with Argos (`f6_report.json` `method`). The input
-is CC BY-SA 4.0 Cologne text; the MT step is a mechanical transformation and adds no new
+is CC BY-NC-SA 3.0 Cologne text; the MT step is a mechanical transformation and adds no new
 upstream rights holder. Worth a one-line provenance note in the file, no licence change.
 
 ### 🟠 E3 — Patel 2016 supplies labels, not data (family 5)
@@ -225,18 +262,12 @@ These are wrong *statements*, independent of the licensing decisions above.
 - **D3 — 109 of 130 data JSON files, and all 57 CSV/TSV/Newick files, carry no licence
   statement.** The repo `LICENSE` covers them; a single downloaded file does not say so.
 
-## Recommended application order (not executed here)
+## Still open
 
-1. Fix D1 and D2 — they are factual corrections, cheap, and they block nothing.
-2. Ask AMAR upstream the E4 question; record the answer in
-   [`SanskritLexicography/CONTRADICTIONS.md`](https://github.com/gasyoun/SanskritLexicography/blob/master/CONTRADICTIONS.md)
-   as a new section, since it is exactly that registry's shape (four surfaces, three values).
-3. Decide E7's excerpt question before any family-11 dataset release.
-4. Only then stamp licence keys family-by-family, following this matrix's proposed column —
-   and add the stamp to each builder script so new outputs inherit it, rather than
-   back-filling by hand.
-5. Leave `LICENSE`, `CITATION.cff` and `.zenodo.json` alone: CC-BY-SA-4.0 is already the
-   correct whole-repo value and every step above is a per-file refinement inside it.
+1. Fix D1 and D2; both are factual corrections.
+2. E4: ask the AMAR maintainers which licence is right.
+3. E7: decide about the excerpt column before any release of family 11.
+4. E8: decide about the Apte sample.
 
 ## Reproduce
 

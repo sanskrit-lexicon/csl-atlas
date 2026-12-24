@@ -120,7 +120,7 @@ Generated files use the standard envelope:
 
 ```text
 schemaVersion
-license            SPDX id (CC-BY-SA-4.0); see scripts/lib/dataset-meta.mjs
+license            SPDX id (CC-BY-NC-SA-3.0); see scripts/lib/dataset-meta.mjs
 licenseUrl
 generatedAt
 sourcePath

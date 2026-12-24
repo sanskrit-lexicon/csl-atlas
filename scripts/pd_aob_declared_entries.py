@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
-from dataset_meta import license_fields  # noqa: E402
+from dataset_meta import own_license_fields as license_fields  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ENTRIES_IN = ROOT / "data/pd/pd_aob_entries.tsv"

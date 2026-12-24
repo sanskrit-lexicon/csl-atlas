@@ -278,8 +278,8 @@ def main() -> int:
     }
 
     metrics = {
-        "license": "CC-BY-SA-4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC-BY-NC-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
         "dataset": "nws_layer/nws_layer_metrics",
         "created": "2026-10-30",
         "generated_by": "scripts/nws_layer_join.py",

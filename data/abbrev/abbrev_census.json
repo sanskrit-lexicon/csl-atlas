@@ -387731,8 +387731,8 @@
       "tags": {}
     }
   },
-  "license": "CC-BY-SA-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
   "paper": "Gasūns 2006, Latin Terms in Sanskrit Dictionaries (EURALEX XII, Torino, pp. 773–778)",
   "polysemy": {
     "&": {
@@ -411966,8 +411966,8 @@
       },
       "generatedAt": "2026-07-17T00:02:15.865Z",
       "generatedBy": "scripts/obs/citation_register_gaps.py",
-      "license": "CC-BY-SA-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license": "CC-BY-NC-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
       "method": {
         "ranks": "competition ranking (ties share the smallest rank) by per-entry density, descending",
         "registerA": "every <ls>…</ls> element per parse_cslorig.iter_entries (bare and @n-attributed shapes both matched); locator-bearing = citation contains an arabic digit or lowercase roman-numeral token (paper §3.1; an upper bound on resolvability, not verified linkability)",

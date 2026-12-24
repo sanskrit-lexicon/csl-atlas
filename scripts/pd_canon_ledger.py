@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
-from dataset_meta import license_fields  # noqa: E402
+from dataset_meta import own_license_fields as license_fields  # noqa: E402
 
 DATA = ROOT / "data" / "pd"
 OUT_TSV = DATA / "pd_canon_ledger.tsv"

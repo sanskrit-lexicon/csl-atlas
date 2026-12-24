@@ -63,4 +63,4 @@ that vocabulary are refused rather than coerced.
 
 ## Licence
 
-CC-BY-SA-4.0. See [BENCHMARK_LICENCE.md](./BENCHMARK_LICENCE.md).
+CC-BY-NC-SA-3.0. See [BENCHMARK_LICENCE.md](./BENCHMARK_LICENCE.md).

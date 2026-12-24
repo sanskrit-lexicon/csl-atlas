@@ -100,9 +100,9 @@ def main() -> int:
     # verbatim copy + the H5303 licence envelope (additive top-level keys;
     # works/provenance content untouched — see data/nws_layer/README.md)
     registry_copy = dict(registry_doc)
-    registry_copy["license"] = "CC-BY-SA-4.0"
+    registry_copy["license"] = "CC-BY-NC-SA-3.0"
     registry_copy["licenseUrl"] = ("https://creativecommons.org/licenses/"
-                                   "by-sa/4.0/")
+                                   "by-nc-sa/3.0/")
     registry_copy["copied_from"] = {
         "repo": "gasyoun/kosha", "path": "data/nws/nws_works_registry.json",
         "note": "dated scrape copied verbatim; licence envelope additive "
@@ -239,8 +239,8 @@ def main() -> int:
     pins = {
         "created": "2026-10-30",
         "dataset": "nws_layer/nws_layer_pins",
-        "license": "CC-BY-SA-4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC-BY-NC-SA-3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
         "rights_nws": "MLU Halle-Wittenberg — texts with attribution "
                       "(Impressum probe 04-10-2026); private lemma tar NOT "
                       "committed (H5939); committed rows are derived counts/keys",

@@ -115,7 +115,7 @@ function main() {
     "sametypesequence=h",
     `date=${new Date().toISOString().slice(0, 10)}`,
     "author=CDSL contributors (Monier-Williams 1899); StarDict export by csl-atlas",
-    "description=Monier-Williams Sanskrit-English Dictionary, from the Cologne Digital Sanskrit Lexicons (csl-orig). AUTO-GENERATED — verify against the source before scholarly use. IAST headwords; definitions lightly cleaned from the CDSL markup. CC-BY-SA-4.0.",
+    "description=Monier-Williams Sanskrit-English Dictionary, from the Cologne Digital Sanskrit Lexicons (csl-orig). AUTO-GENERATED — verify against the source before scholarly use. IAST headwords; definitions lightly cleaned from the CDSL markup. CC-BY-NC-SA-3.0.",
     "website=https://github.com/sanskrit-lexicon/csl-atlas",
     ""
   ].join("\n");
@@ -125,7 +125,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, "README.txt"),
     `${BOOKNAME}\nStarDict format (.ifo/.idx/.dict). Open the folder in GoldenDict, or place the three\n` +
     `files together for StarDict.\n\nAUTO-GENERATED from the CDSL Monier-Williams source by csl-atlas\n` +
-    `(scripts/build-stardict-export.mjs). Verify against the source before scholarly use.\nLicence: CC-BY-SA-4.0.\n`);
+    `(scripts/build-stardict-export.mjs). Verify against the source before scholarly use.\nLicence: CC-BY-NC-SA-3.0.\n`);
 
   // 6. Structural self-check.
   const errors = [];

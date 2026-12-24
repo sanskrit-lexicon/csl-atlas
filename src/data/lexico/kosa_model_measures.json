@@ -2,8 +2,8 @@
  "schemaVersion": "1.0",
  "generatedBy": "scripts/lexico/m10_kosa_macrostructure_model.py",
  "generatedAt": "2026-09-24T02:40:20.645Z",
- "license": "CC-BY-SA-4.0",
- "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "license": "CC-BY-NC-SA-3.0",
+ "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
  "sources": {
   "AMAR": {
    "upstream": "sanskrit-kosha/kosha (mirrored as ../AMAR)",
@@ -15,19 +15,19 @@
    "upstream": "sanskrit-lexicon/csl-orig",
    "path": "v02/abch/abch.txt",
    "revision": "f4c08c578b330e2379e38f54d3a541f1564b8eee",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "GPL-3.0"
   },
   "ARMH": {
    "upstream": "sanskrit-lexicon/csl-orig",
    "path": "v02/armh/armh.txt",
    "revision": "f4c08c578b330e2379e38f54d3a541f1564b8eee",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "GPL-3.0"
   },
   "MW": {
    "upstream": "sanskrit-lexicon/csl-orig",
    "path": "v02/mw/mw.txt",
    "revision": "f4c08c578b330e2379e38f54d3a541f1564b8eee",
-   "licence": "CC-BY-SA-4.0"
+   "licence": "CC-BY-NC-SA-3.0"
   }
  },
  "collation": "SLP1 varṇa order: aAiIuUfFxXeEoOMHkKgGNcCjJYwWqQRtTdDnpPbBmyrlvSzsh",

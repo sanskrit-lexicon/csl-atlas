@@ -240,6 +240,6 @@ display(csvDownloadButton(edgeRows, "shared-error-lineage-edges.csv"));
 
 ---
 
-Source: CDSL pwg.txt + mw.txt 2026-05-23. Static SVG: [sankey-en.svg](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/sankey-en.svg). Shared-error overlay: forensic F4/F4b (H1579). CC-BY-SA-4.0.
+Source: CDSL pwg.txt + mw.txt 2026-05-23. Static SVG: [sankey-en.svg](https://github.com/sanskrit-lexicon/MWS/blob/docs-pass/papers/microanalysis/figures/sankey-en.svg). Shared-error overlay: forensic F4/F4b (H1579). CC-BY-NC-SA-3.0.
 
 _Dr. Mārcis Gasūns_
