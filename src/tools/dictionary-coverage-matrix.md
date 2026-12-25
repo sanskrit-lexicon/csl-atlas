@@ -102,7 +102,7 @@ function coveragePanel(scope) {
 const coverageScope = view(Inputs.radio(["broadHeadword", "coreComparison"], {
   label: t("phase2.coverage-matrix.scope"),
   value: "broadHeadword",
-  format: scope => cov.scopeLabels?.[scope] ?? (scope === "coreComparison" ? "Core 7" : "Broad 40")
+  format: scope => cov.scopeLabels?.[scope] ?? (scope === "coreComparison" ? "Core 7" : "Broad")
 }));
 ```
 

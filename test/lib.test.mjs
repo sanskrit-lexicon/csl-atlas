@@ -29,7 +29,7 @@ import {
   senseUnitsForDict,
   supportedFeatureCodes
 } from "../scripts/lib/dict-feature-adapters.mjs";
-import { iterateKoshaHeadwordsFromText, parseKoshaSynonymToken } from "../scripts/lib/dict-headwords.mjs";
+import { KOSHA_SYNONYM_CODES, iterateKoshaHeadwordsFromText, parseKoshaSynonymToken } from "../scripts/lib/dict-headwords.mjs";
 import { lemmaConfidence, genderConflict, presentDicts } from "../scripts/lib/dict-align.mjs";
 import { genderTypology } from "../scripts/lib/gender-typology.mjs";
 import { CORE_COMPARISON_DICTS, SOURCE_ROOT, buildBroadHeadwordDictionaries, isBroadHeadwordEligible, shardIdForLemma } from "../scripts/lib/dict-scope.mjs";
@@ -262,6 +262,13 @@ test("iterateKoshaHeadwordsFromText extracts <syns> headwords and source lines",
   assert.equal(rows[0].adapter, "kosha-syns");
 });
 
+test("kosha adapter reads synonym groups without an inner <s> tag (NMMB)", () => {
+  assert.ok(KOSHA_SYNONYM_CODES.has("nmmb"));
+  const text = "<L>4<pc>0002\n<eid>4<syns>leKinI-strI,cintAmaRi-klI\nleKinI .\n<eid>5<syns>supatAkikA-strI\n<LEND>";
+  const rows = [...iterateKoshaHeadwordsFromText("nmmb", text)];
+  assert.deepEqual(rows.map(row => [row.k1, row.genderHint]), [["leKinI", "f"], ["cintAmaRi", "n"], ["supatAkikA", "f"]]);
+});
+
 test("broad headword manifest and shards are internally consistent", () => {
   const base = path.resolve("src/data/dicts/broad-headword");
   const manifest = JSON.parse(fs.readFileSync(path.join(base, "manifest.json"), "utf8"));
@@ -304,7 +311,8 @@ test("coverage artifacts expose broad default and stable core scope", () => {
   const intersection = JSON.parse(fs.readFileSync(path.resolve("src/data/dicts/all-intersection.json"), "utf8"));
 
   assert.equal(coverage.defaultScope, "broadHeadword");
-  assert.equal(coverage.scopes.broadHeadword.dictionaryCount, 40);
+  const broadCount = coverage.scopes.broadHeadword.dictionaryCount;
+  assert.ok(broadCount >= 40, "the broad scope must not lose dictionaries");
   assert.equal(coverage.scopes.coreComparison.dictionaryCount, 7);
   assert.deepEqual(
     coverage.scopes.coreComparison.dictionaries.map(({ code, label }) => [code, label]),
@@ -313,7 +321,7 @@ test("coverage artifacts expose broad default and stable core scope", () => {
   for (const [label, count] of Object.entries(coverage.scopes.broadHeadword.lemmasByDict)) {
     assert.ok(count > 0, `${label} must contribute broad headwords`);
   }
-  assert.equal(overlap.scopes.broadHeadword.pairwise.length, 780);
+  assert.equal(overlap.scopes.broadHeadword.pairwise.length, (broadCount * (broadCount - 1)) / 2);
   assert.equal(overlap.scopes.coreComparison.pairwise.length, 21);
   assert.ok(intersection.scopes.coreComparison.count > 0, "core all-dictionary intersection must remain non-empty");
   assert.equal(typeof intersection.scopes.broadHeadword.count, "number");

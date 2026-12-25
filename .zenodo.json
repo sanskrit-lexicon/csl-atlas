@@ -1,8 +1,8 @@
 {
   "title": "csl-atlas: an evidence-graded atlas of the Cologne Digital Sanskrit Lexicon",
-  "description": "An interactive companion to the Cologne Digital Sanskrit Lexicon (CDSL): comparative microstructural analysis of ten dictionary chapters — nine complete dictionaries plus the unfinished Poona Dictionary (35 fascicle-volumes, 6,056 pp, still inside letter a-) plus an all-dictionary coverage layer for every local CDSL v02 source dictionary. Every public claim carries an explicit evidence label (observed / derived / inferred / reviewed) and every dataset is reproducible from committed JSON plus the csl-orig source dictionaries. Release 0.20.0 publishes the core dossier (28,524 lemmas attested in at least five dictionaries) with an OntoLex-Lemon application profile and a data statement.",
+  "description": "An interactive companion to the Cologne Digital Sanskrit Lexicon (CDSL): comparative microstructural analysis of ten dictionary chapters — nine complete dictionaries plus the unfinished Poona Dictionary (35 fascicle-volumes, 6,056 pp, still inside letter a-) plus an all-dictionary coverage layer for every local CDSL v02 source dictionary. Every public claim carries an explicit evidence label (observed / derived / inferred / reviewed) and every dataset is reproducible from committed JSON plus the csl-orig source dictionaries. Release 0.22.0 contains version 1.0.1 of the core dossier (28,524 lemmas attested in at least five dictionaries) with an OntoLex-Lemon application profile and a data statement. Licence: data derived from the Cologne dictionaries is CC BY-NC-SA 3.0, as the dictionaries' own header files say; code, site text and data without dictionary content are CC BY-SA 4.0; docs/DATASET_LICENCE_MATRIX.md lists the exceptions. Earlier deposits said CC BY-SA 4.0 for everything, which was wrong for the dictionary data.",
   "upload_type": "software",
-  "version": "0.21.8",
+  "version": "0.22.0",
   "license": "CC-BY-NC-SA-3.0",
   "access_right": "open",
   "creators": [

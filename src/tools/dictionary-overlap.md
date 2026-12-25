@@ -6,7 +6,7 @@ toc: false
 ---
 
 # ${t("phase2.overlap.title")}
-How much vocabulary each pair of dictionaries shares, by normalized headword. Broad 40 is the default; Core 7 remains available as a legacy comparison scope.
+How much vocabulary each pair of dictionaries shares, by normalized headword. The broad scope (every Sanskrit-headword dictionary) is the default; Core 7 remains available as a legacy comparison scope.
 
 ## Trust Block
 
@@ -90,7 +90,7 @@ function overlapPanel(scope) {
 const overlapScope = view(Inputs.radio(["broadHeadword", "coreComparison"], {
   label: t("phase2.overlap.scope"),
   value: "broadHeadword",
-  format: scope => data.scopeLabels?.[scope] ?? (scope === "coreComparison" ? "Core 7" : "Broad 40")
+  format: scope => data.scopeLabels?.[scope] ?? (scope === "coreComparison" ? "Core 7" : "Broad")
 }));
 ```
 

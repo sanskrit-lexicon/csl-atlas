@@ -58,6 +58,9 @@ jobs:
           echo "CSL_ORIG_SHA=$(git -C ../csl-orig rev-parse --short HEAD)" >> "$GITHUB_ENV"
           du -sh ../csl-orig/v02
       - name: Rebuild dictionary comparison outputs
+        env:
+          # 42 dictionaries need more than Node's default heap of 2 GB (25-12-2026).
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           node scripts/build-dictionary-comparison.mjs
           node scripts/validate-dictionary-comparison.mjs

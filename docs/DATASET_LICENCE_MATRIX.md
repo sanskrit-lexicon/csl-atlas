@@ -39,8 +39,9 @@ CC BY 4.0 is available only for the JSON schemas and the plain edition list, whi
 dictionary text. Data with no dictionary content (DCS counts, descriptions of printed
 books, our own checks) stays CC BY-SA 4.0. Everything else is CC BY-NC-SA 3.0.
 
-Zenodo deposits published before 24-12-2026 say CC BY-SA 4.0. They are not rewritten here;
-`.zenodo.json` and `CITATION.cff` carry CC-BY-NC-SA-3.0 for the next one.
+Zenodo deposits published before 24-12-2026 say CC BY-SA 4.0. They are not rewritten.
+Release v0.22.0 (25-12-2026) is the first one with CC-BY-NC-SA-3.0 in `.zenodo.json` and
+`CITATION.cff`.
 
 **Zenodo posture** ([SanskritLexicography `CONTRADICTIONS.md` §17](https://github.com/gasyoun/SanskritLexicography/blob/master/CONTRADICTIONS.md),
 ruled by MG 07-09-2026 via [H3961](https://github.com/gasyoun/Uprava/blob/main/handoffs/H3961-Sonnet_SanskritLexicography_zenodo-governance-match-live-archival_02.09.26.md)):
@@ -103,7 +104,7 @@ files declare. Flag: 🟢 clean · 🟠 condition attached · 🔴 unresolved co
 | 12 | [`data/schema/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/schema) | JSON Schemas (`kosa-macrostructure`, `megastructure-component`, `review-report`) | Own work — no dictionary content | None inherited | **CC BY 4.0** (or CC0) — the one genuinely clean family | 🟢 |
 | 13 | [`data/snapshots/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/snapshots) | Frozen `headwords.json` at 2026-05-07 (reproducibility baseline) | `csl-orig` v02 (counts per dictionary) | CC BY-NC-SA 3.0 — adaptation | **CC BY-NC-SA 3.0** | 🟢 |
 | 14 | `data/` root files | [`dictionary_inventory.csv`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/dictionary_inventory.csv), [`dictionary-coverage.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/dictionary-coverage.json), [`headwords.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/headwords.json), [`etymology-oracle.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/etymology-oracle.json), `sanhw1_*` cladistics | `csl-orig` v02 + its `etymology_stats`; `csl-observatory` snapshot `sanhw1.txt`; bibliographic facts for the inventory | CC BY-NC-SA 3.0 for everything derived from dictionary text | **CC BY-NC-SA 3.0**, except `dictionary_inventory.csv` → **CC BY 4.0** (bibliographic facts only) | 🟢 |
-| 15 | [`src/data/dicts/core-dossier/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/src/data/dicts/core-dossier) | Released core dossier: 28,524 lemmas × 7 dictionary coverage tuples + first source lines (dataset 1.0.0, repo release v0.20.0, DOI 10.5281/zenodo.23536487) | `csl-orig` v02 `*.txt` revision `f4c08c5` (pinned in `.source.json`) | CC BY-NC-SA 3.0 — adaptation, ShareAlike | **CC BY-NC-SA 3.0** (declared in `.source.json`; the v0.20.0 deposit says CC BY-SA 4.0) | 🟢 |
+| 15 | [`src/data/dicts/core-dossier/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/src/data/dicts/core-dossier) | Released core dossier: 28,524 lemmas × 7 dictionary coverage tuples + first source lines (dataset 1.0.1, repo release v0.22.0; first published as 1.0.0 in v0.20.0, DOI 10.5281/zenodo.23536487) | `csl-orig` v02 `*.txt` revision `cf53a42` (pinned in `.source.json`) | CC BY-NC-SA 3.0 — adaptation, ShareAlike | **CC BY-NC-SA 3.0** (declared in `.source.json`; the v0.20.0 deposit wrongly says CC BY-SA 4.0) | 🟢 |
 
 Every family under `data/` is covered: 13 directories plus the root file group.
 Row 15 covers the released `src/data/dicts/core-dossier/` payload, which sits
