@@ -65,7 +65,7 @@ const HOMONYM_DICTIONARIES = HOMONYM_DICTS.map(code => BROAD_BY_CODE.get(code) ?
 const DICT_INDEX = Object.fromEntries(ORDER.map((code, index) => [code, index]));
 const COVERAGE_SCOPES = {
   broadHeadword: {
-    label: "Broad 40",
+    label: `Broad ${BROAD_HEADWORD_DICTS.length}`,
     dictionaries: BROAD_HEADWORD_DICTS
   },
   coreComparison: {
@@ -672,7 +672,7 @@ function main() {
         },
         {
           assumptions: [
-            "Broad all-dictionary intersection may be zero because the 40-dictionary set includes specialized and genre-specific dictionaries.",
+            `Broad all-dictionary intersection may be zero because the ${BROAD_HEADWORD_DICTS.length}-dictionary set includes specialized and genre-specific dictionaries.`,
             "Core 7 intersection remains the legacy non-empty comparison invariant."
           ],
           warnings

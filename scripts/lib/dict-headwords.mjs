@@ -2,7 +2,7 @@ import { dictFile, iterateDict } from "./dict-parser.mjs";
 import { sourceHrefForDict } from "./source-links.mjs";
 import fs from "node:fs";
 
-export const KOSHA_SYNONYM_CODES = new Set(["abch", "acph", "acsj"]);
+export const KOSHA_SYNONYM_CODES = new Set(["abch", "acph", "acsj", "nmmb"]);
 
 const KOSHA_GENDER_SUFFIXES = new Map([
   ["puMstrI", ["m", "f"]],
@@ -75,10 +75,11 @@ export function parseKoshaSynonymToken(token) {
 
 export function parseKoshaSynonyms(body) {
   const out = [];
-  const re = /<syns><s>([\s\S]*?)<\/s>/g;
+  // ABCH, ACPH and ACSJ write <syns><s>a-puM,b-klI</s>; NMMB writes <syns>a-puM,b-klI.
+  const re = /<syns>(?:<s>([\s\S]*?)<\/s>|([^<\r\n]+))/g;
   let m;
   while ((m = re.exec(body))) {
-    for (const token of m[1].split(",")) {
+    for (const token of (m[1] ?? m[2]).split(",")) {
       const parsed = parseKoshaSynonymToken(token);
       if (parsed?.k1) out.push(parsed);
     }

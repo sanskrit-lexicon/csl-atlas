@@ -24,6 +24,10 @@ const REQUIRED = [
   "dictionary-comparison-validation.json"
 ];
 
+// The broad set grows when csl-orig gets a new dictionary (40 until 22-12-2026).
+// It must never shrink below this number.
+const MIN_BROAD_DICTS = 40;
+
 const errors = [];
 const notes = [];
 
@@ -73,7 +77,7 @@ if (cov) {
   const broad = scope(cov, "broadHeadword");
   const core = scope(cov, "coreComparison");
   if (cov.defaultScope && cov.defaultScope !== "broadHeadword") errors.push(`coverage-matrix defaultScope is ${cov.defaultScope}, expected broadHeadword.`);
-  if (broad.dictionaryCount !== 40) errors.push(`Broad coverage has ${broad.dictionaryCount} dictionaries, expected 40.`);
+  if (!(broad.dictionaryCount >= MIN_BROAD_DICTS)) errors.push(`Broad coverage has ${broad.dictionaryCount} dictionaries, expected at least ${MIN_BROAD_DICTS}.`);
   if (core.dictionaryCount !== 7) errors.push(`Core coverage has ${core.dictionaryCount} dictionaries, expected 7.`);
   if (!(broad.distinctLemmas > 0)) errors.push("broad coverage-matrix has no lemmas.");
   for (const [label, n] of Object.entries(broad.lemmasByDict || {})) {
@@ -97,9 +101,11 @@ const pairDoc = docs["pairwise-overlap.json"];
 if (pairDoc) {
   const broad = scope(pairDoc, "broadHeadword");
   const core = scope(pairDoc, "coreComparison");
-  if ((broad.pairwise || []).length !== 780) errors.push(`Broad pairwise overlap has ${(broad.pairwise || []).length} rows, expected 780.`);
+  const broadDicts = scope(cov, "broadHeadword")?.dictionaryCount;
+  const broadPairs = (broadDicts * (broadDicts - 1)) / 2;
+  if ((broad.pairwise || []).length !== broadPairs) errors.push(`Broad pairwise overlap has ${(broad.pairwise || []).length} rows, expected ${broadPairs} for ${broadDicts} dictionaries.`);
   if ((core.pairwise || []).length !== 21) errors.push(`Core pairwise overlap has ${(core.pairwise || []).length} rows, expected 21.`);
-  else notes.push("Pairwise overlap has broad 40 and core 7 row counts.");
+  else notes.push(`Pairwise overlap has broad ${broadDicts} and core 7 row counts.`);
 }
 
 const pos = docs["pos-disagreement.json"];
