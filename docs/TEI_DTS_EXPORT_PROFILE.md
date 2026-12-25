@@ -1,4 +1,4 @@
-_Created: 18-11-2026 · Last updated: 18-11-2026_
+_Created: 18-11-2026 · Last updated: 25-12-2026_
 
 _Dr. Mārcis Gasūns_
 
@@ -49,17 +49,13 @@ full corpus release.
 
 ## License and provenance
 
-- **Source text:** Apte Sanskrit–English Dictionary (AP), csl-orig `v02/ap/ap.txt`,
-  digitisation last updated 11.09.06. The estate distributes CSDL dictionary
-  text under **CC BY-SA 4.0**; the csl-atlas [`LICENSE`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/LICENSE)
-  and the citation-map `license` field both carry that identifier. The TEI
-  `<fileDesc>` repeats it as `<licence target="…by-sa/4.0/">`.
-- **Open question (24-12-2026):** the header of this file, `v02/ap/apheader.xml`,
-  says the text may not be stored or reproduced. It grants no open licence, so
-  the CC BY-SA 4.0 label above has no support. A human should decide whether
-  the sample stays. See `docs/DATASET_LICENCE_MATRIX.md`, exception E8.
-- **Derived artifacts:** generated from the verbatim fixture, so they inherit
-  the source licence and attribution. No rights-gated corpus was exported.
+- **Source text:** Apte's Practical Sanskrit-English Dictionary, revised edition (Prasad
+  Prakashan, Poona, 1957–59), from csl-orig `v02/ap/ap.txt`, digital text last updated
+  11.09.06. The dictionary was under copyright before and is out of copyright now. Its header
+  file still carries the old notice. Dates and limits:
+  [`docs/DATASET_LICENCE_MATRIX.md`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/DATASET_LICENCE_MATRIX.md), E8.
+- **Derived artifacts:** the TEI and DTS markup made here is **CC BY-SA 4.0**. That licence does
+  not cover the dictionary text. Only the nine entries of page 1 were exported.
 - **Provenance chain:** `csl-orig/v02/ap/ap.txt` → (fixture) →
   `csl-pywork make_xml.py` page/line conventions → `csl-atlas` citation maps →
   TEI sample + DTS manifest. Every hop is named in the file headers and in

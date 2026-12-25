@@ -37,6 +37,11 @@ OUT_RECEIPT = ROOT / "data/tei_dts/build_receipt.json"
 SCHEMA_VERSION = "1.0.0"
 PROFILE = "tei-pb-lb-dts-profile-v0.1"
 SOURCE_DATE = "2006-09-11"  # ap.txt last-update stamp 11.09.06 in the fixture
+RIGHTS_NOTE = (
+    "The licence covers the TEI and DTS markup. The dictionary text "
+    "(Prasad Prakashan, 1957-59) is out of copyright; see "
+    "docs/DATASET_LICENCE_MATRIX.md, E8."
+)
 
 PAGE_RE = re.compile(r"^\[Page(\d+)-(\d+)\]$")
 ENTRY_RE = re.compile(
@@ -187,12 +192,14 @@ def build_tei(pages: list[dict]) -> str:
         "      </titleStmt>",
         "      <publicationStmt>",
         "        <publisher>csl-atlas (Sanskrit Lexicon)</publisher>",
-        '        <availability><licence target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</licence></availability>',
+        '        <availability><licence target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</licence>',
+        f"          <p>{escape(RIGHTS_NOTE)}</p></availability>",
         "      </publicationStmt>",
         "      <sourceDesc>",
         "        <bibl><title>Apte Sanskrit-English Dictionary (AP)</title>",
-        "          <publisher>Bombay Sanskrit Series</publisher>",
-        f"          <date>{SOURCE_DATE}</date>",
+        "          <publisher>Prasad Prakashan, Poona</publisher>",
+        '          <date from="1957" to="1959">1957-1959</date>',
+        f"          <note>Digital text last updated {SOURCE_DATE}.</note>",
         '          <ref target="https://github.com/sanskrit-lexicon/csl-orig/tree/main/v02/ap">csl-orig/v02/ap</ref>',
         "        </bibl>",
         "      </sourceDesc>",
@@ -267,6 +274,7 @@ def build_dts(pages: list[dict]) -> str:
         "licence": {
             "id": "CC-BY-SA-4.0",
             "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "note": RIGHTS_NOTE,
         },
     }
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
@@ -279,7 +287,7 @@ def build_receipt(pages: list[dict], tei: str, dts: str) -> str:
         "schemaVersion": SCHEMA_VERSION,
         "handoff": "H8428",
         "profile": PROFILE,
-        "fixture": str(FIXTURE.relative_to(ROOT)),
+        "fixture": FIXTURE.relative_to(ROOT).as_posix(),
         "counts": {
             "pages": len(pages),
             "entries": sum(len(p["entries"]) for p in pages),

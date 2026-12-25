@@ -1,6 +1,6 @@
 # Per-dataset licence matrix — what licence each `data/` family may carry, and why
 
-_Created: 24-09-2026 · Last updated: 24-12-2026_
+_Created: 24-09-2026 · Last updated: 25-12-2026_
 
 **Applied on 24-12-2026.** Data derived from the Cologne dictionaries follows the licence in
 each dictionary's own header file. Before that date this document said CC BY-SA 4.0 for
@@ -150,20 +150,40 @@ GPLv2 `LICENSE` blob or the CC-BY-SA-4.0 README/CITATION), then either correct t
 sidecar to the ruled value or carve the AMAR-derived measures out of the Creative Commons
 declaration. Until then family 6's proposed licence is *pending*, not settled.
 
-### 🔴 E8 — the Apte 1957–59 header forbids reproduction
+### 🟢 E8 — the Apte text is out of copyright (settled 25-12-2026)
 
 `v02/ap/apheader.xml` says: "No part of this publication may be stored, transmitted,
 retransmitted, lent, or reproduced in any form or medium without the permission of Prasad
-Prakashan." It grants no open licence. This repo publishes three kinds of data from `ap.txt`:
+Prakashan." It names two copyrights: Prasad Prakashan, 1957–1959, and The Sanskrit Library and
+Thomas Malten, 2014. It grants no open licence.
 
-1. [`data/tei_dts/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/tei_dts) holds
-   the text of nine entries from page 1. Its files still say CC BY-SA 4.0, which the header does not support.
-2. [`data/parse-rules/ap.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/parse-rules/ap.json)
-   holds tag counts and abbreviations.
+**Ruling, 25-12-2026:** the 1957–59 dictionary was under copyright before and is out of
+copyright now. The nine-entry sample stays. Dates behind the ruling, for India (60 years after
+the year of the last author's death):
+
+| Person | Role | Died |
+|---|---|---|
+| V. S. Apte | author | 1892 |
+| C. G. Karve | editor | [16-12-1960](https://mymahanagar.com/editorial/marathi-lexicographer-and-writer-chintamani-ganesh-karve/845989) |
+| P. K. Gode | editor | [1961](https://www.oeaw.ac.at/resources/Record/990003104720504498) |
+
+The last term ended on 31-12-2021. Karve's date comes from the Marathi press, which does not
+name the Apte dictionary; that this is the same person is our reading.
+
+Two limits remain:
+
+1. Other countries count differently. The United States can protect a foreign book of 1957–59
+   for 95 years from publication.
+2. The 2014 line claims the digital file, not Apte's text. This repo has no licence from its
+   holders, so it does not label the dictionary text as Creative Commons.
+
+What this repo publishes from `ap.txt`:
+
+1. [`data/tei_dts/`](https://github.com/sanskrit-lexicon/csl-atlas/tree/main/data/tei_dts): the
+   text of nine entries from page 1. CC BY-SA 4.0 covers only the TEI and DTS markup made here.
+2. [`data/parse-rules/ap.json`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/parse-rules/ap.json):
+   tag counts and abbreviations.
 3. Comparison tables that include `ap` headwords and counts.
-
-**What a human should decide:** whether the nine-entry sample stays, moves to a dictionary with
-an open licence (AP90, for example), or is removed.
 
 ### 🟠 E9 — DCS data joined with Cologne data
 
@@ -268,7 +288,6 @@ These are wrong *statements*, independent of the licensing decisions above.
 1. Fix D1 and D2; both are factual corrections.
 2. E4: ask the AMAR maintainers which licence is right.
 3. E7: decide about the excerpt column before any release of family 11.
-4. E8: decide about the Apte sample.
 
 ## Reproduce
 

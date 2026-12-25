@@ -37,7 +37,7 @@ FAMILY_LICENCES = {
     "pd": _OWN,
     "stage4_portability": _OWN,
     "stage4b_russian": _OWN,
-    "tei_dts": _OWN,  # open question: the source header forbids reproduction
+    "tei_dts": _OWN,  # covers the markup; the Apte text is out of copyright (matrix E8)
 }
 #: single files whose source differs from their family's
 FILE_LICENCES = {

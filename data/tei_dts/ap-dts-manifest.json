@@ -47,6 +47,7 @@
   },
   "licence": {
     "id": "CC-BY-SA-4.0",
-    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "The licence covers the TEI and DTS markup. The dictionary text (Prasad Prakashan, 1957-59) is out of copyright; see docs/DATASET_LICENCE_MATRIX.md, E8."
   }
 }
