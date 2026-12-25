@@ -144,7 +144,8 @@ declares the licence and URL explicitly.
 ## Citation
 
 Use the release citation block in the repository
-[`README.md`](../README.md#cite-this-dataset). The concept
+[`README.md`](../README.md#cite-this-dataset). Version 1.0.1 has the
+DOI [`10.5281/zenodo.25625191`](https://doi.org/10.5281/zenodo.25625191). The concept
 DOI [`10.5281/zenodo.21419691`](https://doi.org/10.5281/zenodo.21419691) always
 resolves to the latest tagged release. The release record and the archived
 payload are documented in

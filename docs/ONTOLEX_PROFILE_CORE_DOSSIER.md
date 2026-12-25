@@ -22,7 +22,7 @@ it must not invent.
 | Builder | `npm run build-dict-comparison` (`scripts/build-dictionary-comparison.mjs`) |
 | Provenance sidecar | [`src/data/dicts/core-dossier/.source.json`](../src/data/dicts/core-dossier/.source.json) |
 | Licence | CC BY-NC-SA 3.0, from the dictionary headers in `csl-orig` |
-| Release | [`v0.22.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.22.0), concept DOI [`10.5281/zenodo.21419691`](https://doi.org/10.5281/zenodo.21419691) |
+| Release | [`v0.22.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.22.0), version DOI [`10.5281/zenodo.25625191`](https://doi.org/10.5281/zenodo.25625191), concept DOI [`10.5281/zenodo.21419691`](https://doi.org/10.5281/zenodo.21419691) |
 
 The dataset is a **coverage dossier**: it records which of seven dictionaries
 attest a normalized headword, how many dictionary records each dictionary has

@@ -12,7 +12,8 @@ This version replaces 1.0.0.
 | csl-orig revision | `cf53a4240ac83c8f7dfd275533ebd0a0639e6b57` |
 | Records | 28,524 lemmas, the same as in 1.0.0 |
 | Licence | CC BY-NC-SA 3.0, from the dictionary headers |
-| Payload tree SHA-256 | see `treeSha256` in `.source.json` |
+| Payload tree SHA-256 | `dc066c8a93cb50d6cccecadf1d5e0414379df8f78fc66159875d273a7a379a11` |
+| Version DOI | [`10.5281/zenodo.25625191`](https://doi.org/10.5281/zenodo.25625191) |
 
 What changed:
 
@@ -25,6 +26,10 @@ What changed:
 
 A rebuild from the `csl-orig` revision above gives the committed files byte for byte.
 Check the hashes with `node scripts/freeze-core-dossier.mjs --check`.
+
+Checked on 25-12-2026 without logging in: the [Zenodo record](https://zenodo.org/records/25625191)
+shows CC BY-NC-SA 3.0, the concept DOI opens it, and all 1,705 files in its archive are the
+same as in the tagged commit [`88b2637`](https://github.com/sanskrit-lexicon/csl-atlas/commit/88b2637e39064ed031d9aeecf8658f4f5a736dd0).
 
 ## Version 1.0.0 / repo v0.20.0
 
