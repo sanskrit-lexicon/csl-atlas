@@ -23,6 +23,7 @@ import {
 } from "./lib/dict-scope.mjs";
 import { extractGrammar, featureSupport, supportedFeatureCodes } from "./lib/dict-feature-adapters.mjs";
 import { generatedAtForPayload, generatedAtNow, licenseFields, readJsonIfExists } from "./lib/dataset-meta.mjs";
+import { refreshProvenance } from "./lib/core-dossier-provenance.mjs";
 import { CSL_ORIG_GITHUB_BASE, dictSourcePath, sourceHrefForDict } from "./lib/source-links.mjs";
 
 const SCHEMA_VERSION = "1.0.0";
@@ -114,8 +115,10 @@ function compareLemma(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+// Removes only generated files: core-dossier/ also holds README.md and .source.json.
 function cleanShardOutput(dir) {
-  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(path.join(dir, "shards"), { recursive: true, force: true });
+  fs.rmSync(path.join(dir, "manifest.json"), { force: true });
   fs.mkdirSync(path.join(dir, "shards"), { recursive: true });
 }
 
@@ -931,6 +934,9 @@ function main() {
     warnings
   };
   written.push(writeJson("dictionary-comparison-validation.json", envelope(report, { warnings })));
+
+  refreshProvenance(CORE_DOSSIER_DIR);
+  written.push(path.relative(process.cwd(), path.join(CORE_DOSSIER_DIR, ".source.json")));
 
   console.log(`\nIndexed ${distinctLemmas} distinct lemmas. Wrote:`);
   for (const w of written) console.log(`- ${w}`);

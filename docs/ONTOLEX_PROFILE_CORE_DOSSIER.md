@@ -1,10 +1,10 @@
-_Created: 19-10-2026 · Last updated: 19-10-2026_
+_Created: 19-10-2026 · Last updated: 25-12-2026_
 
 # OntoLex-Lemon application profile — csl-atlas core dossier
 
-Status: **published** for dataset `csl-atlas-core-dossier` v1.0.0, shipped with
-repo release [`v0.20.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.20.0)
-(version DOI [`10.5281/zenodo.23536487`](https://doi.org/10.5281/zenodo.23536487)).
+Status: **published** for dataset `csl-atlas-core-dossier` v1.0.1, shipped with
+repo release [`v0.22.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.22.0)
+(concept DOI [`10.5281/zenodo.21419691`](https://doi.org/10.5281/zenodo.21419691)).
 
 This is an **application profile**, not an exporter and not a new ontology. The
 normative RDF serialization remains in
@@ -18,12 +18,11 @@ it must not invent.
 |---|---|
 | Dataset | `src/data/dicts/core-dossier/` |
 | Records | 28,524 lemmas attested in at least 5 of 7 target dictionaries |
-| Frozen data revision | [`12bd3d1`](https://github.com/sanskrit-lexicon/csl-atlas/commit/12bd3d1c7e698d9c508267ceac4ac2b834db1f88) (2026-09-24) |
-| csl-orig revision | `f4c08c578b330e2379e38f54d3a541f1564b8eee` |
+| csl-orig revision | `cf53a4240ac83c8f7dfd275533ebd0a0639e6b57` |
 | Builder | `npm run build-dict-comparison` (`scripts/build-dictionary-comparison.mjs`) |
 | Provenance sidecar | [`src/data/dicts/core-dossier/.source.json`](../src/data/dicts/core-dossier/.source.json) |
 | Licence | CC BY-NC-SA 3.0, from the dictionary headers in `csl-orig` |
-| Release | [`v0.20.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.20.0), version DOI [`10.5281/zenodo.23536487`](https://doi.org/10.5281/zenodo.23536487) |
+| Release | [`v0.22.0`](https://github.com/sanskrit-lexicon/csl-atlas/releases/tag/v0.22.0), concept DOI [`10.5281/zenodo.21419691`](https://doi.org/10.5281/zenodo.21419691) |
 
 The dataset is a **coverage dossier**: it records which of seven dictionaries
 attest a normalized headword, how many dictionary records each dictionary has
@@ -236,9 +235,10 @@ Notes on this envelope:
 
 ## 8. Conformance checks for a reviewer
 
-1. Resolve the profile's JSON paths against the frozen revision
-   `12bd3d1`; every path in §3–§5 must exist.
-2. Recompute `.source.json` `outputs` hashes and `treeSha256`; they must match.
+1. Resolve the profile's JSON paths against the release tag
+   `v0.22.0`; every path in §3–§5 must exist.
+2. Run `node scripts/freeze-core-dossier.mjs --check`: it recomputes the
+   `.source.json` `outputs` hashes and `treeSha256`; they must match.
 3. Check the worked example `entries[].l == "iti"` is present in
    `shards/69.json` with the exact tuple values above.
 4. Check the companion sense `senses.mw[0]` is present in
