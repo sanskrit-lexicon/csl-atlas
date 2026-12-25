@@ -26,6 +26,7 @@ was wrong. Please use version 1.0.1.
 ## Cite this dataset
 
 - **Version:** dataset 1.0.1, repo release `v0.22.0`
+- **DOI (this version):** [10.5281/zenodo.25625191](https://doi.org/10.5281/zenodo.25625191)
 - **DOI (concept):** [10.5281/zenodo.21419691](https://doi.org/10.5281/zenodo.21419691)
 - **Licence:** CC BY-NC-SA 3.0
 - **OntoLex profile:** [docs/ONTOLEX_PROFILE_CORE_DOSSIER.md](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/docs/ONTOLEX_PROFILE_CORE_DOSSIER.md)
