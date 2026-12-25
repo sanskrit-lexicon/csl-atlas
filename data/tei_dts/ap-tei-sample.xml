@@ -8,12 +8,14 @@
       </titleStmt>
       <publicationStmt>
         <publisher>csl-atlas (Sanskrit Lexicon)</publisher>
-        <availability><licence target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</licence></availability>
+        <availability><licence target="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</licence>
+          <p>The licence covers the TEI and DTS markup. The dictionary text (Prasad Prakashan, 1957-59) is out of copyright; see docs/DATASET_LICENCE_MATRIX.md, E8.</p></availability>
       </publicationStmt>
       <sourceDesc>
         <bibl><title>Apte Sanskrit-English Dictionary (AP)</title>
-          <publisher>Bombay Sanskrit Series</publisher>
-          <date>2006-09-11</date>
+          <publisher>Prasad Prakashan, Poona</publisher>
+          <date from="1957" to="1959">1957-1959</date>
+          <note>Digital text last updated 2006-09-11.</note>
           <ref target="https://github.com/sanskrit-lexicon/csl-orig/tree/main/v02/ap">csl-orig/v02/ap</ref>
         </bibl>
       </sourceDesc>
