@@ -1,4 +1,4 @@
-_Created: 04-06-2026 · Last updated: 25-09-2026_
+_Created: 04-06-2026 · Last updated: 26-12-2026_
 
 ---
 title: Dictionary genealogy - first findings
@@ -154,7 +154,7 @@ For each pair of dictionaries (A, B):
 - **Containment** = |A ∩ B| / |A| → fraction of A's lemmas also in B
 - **Temporal plausibility** = year(A) ≤ year(B) → A could be ancestor of B
 
-UPGMA cladogram from the distance matrix is in [`data/sanhw1_cladogram.newick`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/sanhw1_cladogram.newick).
+UPGMA cladogram from the distance matrix is in [`data/sanhw1_cladogram.newick`](https://github.com/sanskrit-lexicon/csl-atlas/blob/main/data/sanhw1_cladogram.newick). Branch lengths are UPGMA height differences (`h_parent − h_child`, leaves at height 0), so the path sum between two leaves equals their UPGMA cophenetic (merge) distance; fixed 26-12-2026 (GTD ZR2G — the earlier writer stamped `d_ij/2` on both children at every merge and over-summed merge depths).
 
 ## Companion pages
 
