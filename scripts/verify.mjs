@@ -185,6 +185,10 @@ function verificationTasks() {
     pythonTask("review-decision tests", ["-m", "unittest", "scripts.test_validate_review_decisions"]),
     pythonTask("review-pool merge tests", ["-m", "unittest", "scripts.test_merge_review_pool_decisions"]),
     pythonTask("review-pool kappa tests", ["-m", "unittest", "scripts.lexico.test_lexico_review_pool_kappa"]),
+    // GTD ZR2G: the L2 cladogram branch lengths are UPGMA height differences
+    // (path sums = cophenetic distances); a regression to merge-depth stamping
+    // must go RED here.
+    pythonTask("L2 cladogram tests", ["-m", "unittest", "scripts.test_lex_l2_cladogram"]),
     // H7096: the PD generators' --check parity gates. A hand edit to a
     // generated data/pd file (the #598 failure mode) must go RED here, not
     // sit unnoticed until someone runs the gate by hand.
