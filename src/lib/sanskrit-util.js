@@ -167,12 +167,24 @@ const WS_TRIM_RE = new RegExp('^[' + WS + ']+|[' + WS + ']+$', 'g');
 const WS_RUN_RE = new RegExp('[' + WS + ']+', 'g');
 const wstrim = (s) => s.replace(WS_TRIM_RE, '');
 
+// Exact-per-spelling, diacritic-insensitive lookup key (mirror of py norm()).
+// "EXACT" = exact for one spelling AFTER its diacritics are dropped — NOT lexical identity:
+// NFD + drop-combining-marks folds the sibilants and vowel length, so
+//   norm("śiva") === norm("siva") === "siva"        (intentional, lossy)
+//   norm("krānta") === norm("kranta") === "kranta"
+// That is the search/index key (a diacritic-less query reaches the diacritic-full form).
+// Exact lexical lookup where the distinction matters -> to_slp1()/slp1_norm(), whose SLP1
+// case is phonemic: to_slp1("śiva") === "Siva" !== "siva". Folded recall -> norm()/nfold(),
+// with normalize_sanskrit()/slp1_simplify() the ASCII extremes.
+// Never join or dedupe lexemes on a folded key (github-spine SHARED_CODE row 2,
+// Uprava DEAD_ENDS #7).
 export function norm(s) {
   s = s || '';
   if (DEVA_RE.test(s)) s = deva_to_iast(s);
   return wstrim(s.normalize('NFD').replace(/\p{Mn}/gu, '').normalize('NFC').toLowerCase());
 }
 
+// NASAL-FOLDED recall key: norm() + every nasal -> 'n'. FALLBACK index only (py nfold()).
 export function nfold(s) {
   return norm(s).replace(/[mn]/g, 'n');
 }
@@ -456,15 +468,28 @@ export function classify_german_metalanguage(text) {
 // ../vectors/vectors.json). JS `\w` is already ASCII-only (unlike Python's
 // Unicode-aware default), so no extra flag is needed here — see the Python port's
 // note on this cross-language parity trap.
-export const LINKID_ANCHOR_PREFIXES = ['gra', 'whitney-root', 'whitney-sec', 'root', 'sutra'];
-export const LINKID_TARGET_PREFIXES = ['dcs', 'vedaweb', 'commentary', 'subject'];
+export const LINKID_ANCHOR_PREFIXES = [
+  'gra', 'buhler-lesson', 'buhler-topic', 'whitney-root', 'whitney-sec',
+  'zalizniak-1978-sec', 'zalizniak-1975', 'zalizniak-2004', 'root', 'sutra',
+];
+export const LINKID_TARGET_PREFIXES = [
+  'dcs', 'vedaweb', 'commentary', 'subject', 'whitney-sec',
+  'zalizniak-1978-sec', 'zalizniak-1975', 'zalizniak-2004',
+  'kochergina-lesson', 'knauer-fraza', 'sangram-article',
+  'apte', 'speyer', 'dhatu', 'talmud', 'frish',
+];
 export const LINKID_LINK_TYPES = ['translation-witness', 'commentary-citation', 'thematic'];
 export const LINKID_MATCH_METHODS = ['id-link', 'xref', 'curated', 'exact', 'floor', 'relaxed', 'fuzzy'];
 
 const LINKID_ANCHOR_RE = {
   'gra': /^\d+(\.\d+)?$/,
+  'buhler-lesson': /^[IVXL]+$/,
+  'buhler-topic': /^[IVXL]+\.[a-z0-9-]+$/,
   'whitney-root': /^\d+$/,
   'whitney-sec': /^\d+(-\d+)?$/,
+  'zalizniak-1978-sec': /^\d+(-\d+)?$/,
+  'zalizniak-1975': /^[\w-]+$/,
+  'zalizniak-2004': /^[\w-]+$/,
   'root': /^[A-Za-z]+$/,
   'sutra': /^\d+\.\d+\.\d+$/,
 };
@@ -473,11 +498,28 @@ const LINKID_TARGET_RE = {
   'vedaweb': /^\d+(\.\d+)*:[0-9a-fA-F]{24}$/,
   'commentary': /^[\w-]+:.+$/,
   'subject': /^[\w-]+:[\w.-]+$/,
+  'whitney-sec': /^\d+(-\d+)?$/,
+  'zalizniak-1978-sec': /^\d+(-\d+)?$/,
+  'zalizniak-1975': /^[\w-]+$/,
+  'zalizniak-2004': /^[\w-]+$/,
+  'kochergina-lesson': /^[IVXL]+$/,
+  'knauer-fraza': /^Nr\.\d+$/,
+  'sangram-article': /^[\w-]+$/,
+  'apte': /^\d+(-\d+)?$/,
+  'speyer': /^\d+(-\d+)?$/,
+  'dhatu': /^[\w-]+$/,
+  'talmud': /^[\w-]+$/,
+  'frish': /^.+$/,
 };
 const LINKID_ANCHOR_TYPE_TO_PREFIX = {
   'id-gra': 'gra',
+  'buhler-lesson': 'buhler-lesson',
+  'buhler-topic': 'buhler-topic',
   'whitney-root': 'whitney-root',
   'whitney-sec': 'whitney-sec',
+  'zalizniak-1978-sec': 'zalizniak-1978-sec',
+  'zalizniak-1975': 'zalizniak-1975',
+  'zalizniak-2004': 'zalizniak-2004',
   'root': 'root',
   'panini-sutra': 'sutra',
 };
