@@ -1,6 +1,7 @@
 /** Production acceptance command used locally and by GitHub Actions. */
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -36,7 +37,7 @@ Options:
   --fast       Skip the second determinism regeneration and npm audit.
                Tests, validators, one regeneration, build, and clean-tree
                checks still run. Use the default full mode before release.
-  --jobs N     Run up to N independent checks concurrently (default: 1).
+  --jobs N     Run up to N independent checks concurrently (default: min(4, CPUs)).
                Regeneration, build, and audit remain sequential.
   -h, --help   Show this help.
 
@@ -45,7 +46,11 @@ other platforms report n/a. Output from parallel checks is printed per completed
 step to avoid interleaving.`;
 
 export function parseVerifyArgs(args) {
-  const options = { fast: false, jobs: 1, help: false };
+  const defaultJobs = Math.max(
+    1,
+    Math.min(4, typeof os.availableParallelism === "function" ? os.availableParallelism() : os.cpus().length)
+  );
+  const options = { fast: false, jobs: defaultJobs, help: false };
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
     if (arg === "--fast") {
